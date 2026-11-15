@@ -3,16 +3,16 @@
   'use strict'
   const REPO = 'TKGMNetChat/tkgmnetchat.github.io'
   const FALLBACK = {
-    version: 'v1.0.9',
-    size: 309272794,
-    name: 'TKGMNetChat-Setup-1.0.9.exe',
-    sha256: 'fd1f003a7cac717b55648e9facf478b19d78980af44b3149d7b643e9a6e76a6f',
+    version: 'v1.0.10',
+    size: 883200,
+    name: 'TKGMNetChat-Kurulum.exe',
+    sha256: '7b1bd66dec7c2b0883d3ada987355cf68ccc717812c6a28dd2f00db54bdfa730',
     url: `https://github.com/${REPO}/releases/latest`,
   }
   const $ = (s, r = document) => r.querySelector(s)
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s))
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-  const mb = (bytes) => `${Math.round(bytes / 1048576)} MB`
+  const mb = (bytes) => `${Math.max(1, Math.round(bytes / 1048576))} MB`
 
   function paint({ version, size, name, sha256, url }) {
     $$('[data-version]').forEach((n) => { n.textContent = version })
@@ -31,8 +31,15 @@
       if (!res.ok) return
       const rel = await res.json()
       const exes = (rel.assets || []).filter((a) => /\.exe$/i.test(a.name))
+      // Ana indirme ~1 MB web kurulumudur (CLAUDE.md §2b); tam kurulum sunulmaz.
       const exe = exes.find((a) => /kurulum/i.test(a.name)) || exes[0]
       if (!exe) return
+      const full = exes.find((a) => /setup/i.test(a.name))
+      if (full) {
+        $$('[data-full]').forEach((n) => { n.href = full.browser_download_url })
+        $$('[data-full-size]').forEach((n) => { n.textContent = mb(full.size) })
+        const fd = /^sha256:([a-f0-9]{64})$/i.exec(full.digest || ''); const fh = $('#hash-full'); if (fh && fd) fh.textContent = fd[1]
+      }
       const digest = /^sha256:([a-f0-9]{64})$/i.exec(exe.digest || '')
       paint({
         version: /^v/i.test(rel.tag_name || '') ? rel.tag_name : `v${rel.tag_name}`,
