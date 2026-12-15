@@ -3,335 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TKGMNetChat — Bir Sohbetten Çok Daha Fazlası</title>
-  <meta name="description" content="TKGMNetChat: kurum içi mesajlaşma, belge ve PDF işleri, mevzuat ve günlük araçlar tek bir Windows uygulamasında.">
-  <meta name="theme-color" content="#fbfaf7">
+  <title>TKGMNetChat — Tapu ve Kadastro çalışanları için güvenli iletişim ve belge platformu</title>
+  <meta name="description" content="TKGMNetChat, Tapu ve Kadastro çalışanlarının birbirine güvenle yazabileceği, belgelerini düzenleyebileceği ve günlük iş araçlarına tek pencereden ulaşabileceği Windows uygulamasıdır.">
+  <meta name="theme-color" content="#fbf8f1">
   <link rel="canonical" href="https://tkgmnetchat.github.io/">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="TKGMNetChat">
-  <meta property="og:description" content="Bir sohbetten çok daha fazlası. Windows için indirin.">
+  <meta property="og:description" content="Tapu ve Kadastro çalışanları için güvenli kurum içi iletişim ve belge platformu.">
   <meta property="og:image" content="https://tkgmnetchat.github.io/assets/shots/ana-sayfa-1600.webp">
-  <link rel="preload" as="image" type="image/webp" href="assets/shots/ana-sayfa-1600.webp" imagesrcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w, assets/shots/ana-sayfa-2400.webp 2400w" imagesizes="(min-width: 1320px) 1240px, 92vw" fetchpriority="high">
-  <style>
-/* TKGMNetChat tanıtım sitesi v3 — eski sitenin serif yazı dili + Theme B beyaz premium zemin; vurgu: kehribar (yalnız yazı, çizgi, numara; asla dolgu). */
-
-
-:root {
-  --bg: #fbfaf7;
-  --bg-tint: rgba(255, 255, 255, 0.5);
-  --paper: 251, 250, 247;
-  --surface: #ffffff;
-  --glass: rgba(255, 255, 255, 0.62);
-  --glass-edge: rgba(255, 255, 255, 0.9);
-  --ink: #17263b;
-  --ink-deep: #081b38;
-  --navy-soft: #245181;
-  --ink-2: #3d4a5a;
-  --ink-3: #66717f;
-  --line: rgba(12, 26, 43, 0.08);
-  --line-2: rgba(12, 26, 43, 0.14);
-  --navy: #0b3a66;
-  --navy-press: #082d50;
-  --on-navy: #ffffff;
-  --gold: #c58a2c;
-  --gold-ink: #9a4a08;
-  --accent: #b45309;
-  --grid-line: rgba(11, 58, 102, 0.07);
-
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-
-  --r-window: 18px;
-  --r-inner: 11px;
-  --r-card: 16px;
-  --r-ctl: 10px;
-
-  --shadow-soft: 0 1px 2px rgba(12, 26, 43, 0.04), 0 8px 24px -14px rgba(12, 26, 43, 0.12);
-  --shadow-window: 0 1px 0 var(--glass-edge) inset, 0 2px 6px rgba(12, 26, 43, 0.04), 0 40px 90px -40px rgba(12, 26, 43, 0.28);
-
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-  --wrap: 1240px;
-  --gutter: clamp(16px, 5vw, 64px);
-  --section-y: clamp(104px, 15vh, 200px);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-/* Theme B beyaz premium zemin: görünüme sabit katman; ortası boş kalır, metin üstünde okunur. */
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(var(--paper), 0.28) 0%, rgba(var(--paper), 0.5) 55%, rgba(var(--paper), 0.72) 100%),
-    url(assets/zemin-1672.webp) center top / cover no-repeat;
-}
-@media (max-width: 900px) {
-  body::before { background: linear-gradient(180deg, rgba(var(--paper), 0.35), rgba(var(--paper), 0.75)), url(assets/zemin-1100.webp) 62% top / cover no-repeat; }
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-h1, h2, h3, p { margin: 0; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-
-.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--surface); color: var(--ink); padding: 10px 14px; border-radius: var(--r-ctl); box-shadow: var(--shadow-soft); }
-.skip:focus { top: 12px; }
-
-.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
-.wrap--wide { width: min(100% - 2 * var(--gutter), 1320px); }
-/* Dar metin blokları kapsayıcının sol kenarına hizalanır; yalnız satır uzunluğu sınırlanır. */
-.narrow > * { max-width: 780px; }
-
-.wordmark { font-family: var(--font-body); font-weight: 300; letter-spacing: -0.02em; color: var(--ink-deep); }
-.wordmark b { font-weight: 700; color: var(--navy); }
-
-/* ---------- Nav (yüzen cam katman) ---------- */
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color 240ms ease, box-shadow 240ms ease; }
-.nav.is-stuck { background: rgba(var(--paper), 0.72); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: 0 1px 0 var(--line); }
-.nav__in { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; height: 60px; display: flex; align-items: center; gap: 24px; }
-.nav__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.125rem; }
-.nav__brand img { width: 28px; height: 28px; border-radius: 7px; }
-.nav__links { display: flex; gap: 28px; margin-left: auto; }
-.nav__links a { text-decoration: none; font-size: 0.9375rem; color: var(--ink-2); transition: color 160ms ease; }
-.nav__links a:hover { color: var(--ink); }
-
-/* ---------- Düğmeler ---------- */
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--navy); color: var(--on-navy);
-  text-decoration: none; font-weight: 500; letter-spacing: -0.005em;
-  border-radius: 999px; padding: 10px 18px; font-size: 0.9375rem;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(11, 58, 102, 0.55);
-  transition: transform 140ms var(--ease-out), background-color 160ms ease;
-}
-.btn:active { transform: scale(0.97); background: var(--navy-press); }
-.btn--sm { padding: 7px 14px; font-size: 0.875rem; }
-.btn--lg { padding: 16px 28px; font-size: 1.0625rem; }
-.btn__icon { width: 20px; height: 20px; }
-@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--navy-press); } }
-
-.cta { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.cta__meta { font-size: 0.875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-
-/* ---------- Hero ---------- */
-.hero { position: relative; padding-top: clamp(104px, 15vh, 168px); text-align: center; isolation: isolate; }
-.hero__mark { width: 56px; height: 56px; margin: 0 auto 26px; border-radius: 16px; box-shadow: var(--shadow-soft); }
-.hero .eyebrow { justify-content: center; }
-.hero__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.75rem, 6.2vw, 5.5rem); line-height: 0.98; letter-spacing: -0.036em; color: var(--ink-deep); }
-.hero__title > span { display: block; }
-.hero__title-top { margin-bottom: 10px; font-size: 0.6em; letter-spacing: -0.022em; color: var(--navy-soft); }
-.hero__title em, .h2 em, .final__title em { font-style: italic; color: var(--accent); }
-.hero__sub { margin: 26px auto 36px; max-width: 36rem; color: var(--ink-2); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); text-wrap: balance; }
-.hero__stage { margin-top: clamp(48px, 7vh, 80px); perspective: 1600px; padding-bottom: var(--section-y); }
-
-
-/* ---------- Pencere çerçevesi (ince cam) ---------- */
-.frame {
-  margin: 0; padding: clamp(5px, 0.6vw, 9px);
-  border-radius: var(--r-window);
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  outline: 1px solid var(--line); outline-offset: -1px;
-  backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: var(--shadow-window);
-}
-.frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-inner); box-shadow: 0 0 0 1px var(--line); background: var(--bg-tint); }
-.frame--hero { transform-origin: 50% 0; will-change: transform; }
-.frame--flat { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); box-shadow: var(--shadow-soft); }
-
-/* ---------- Bölümler ---------- */
-.section { padding-block: var(--section-y); }
-.section--tint { background: var(--bg-tint); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 -1px 0 rgba(255, 255, 255, 0.7) inset; }
-#giris { padding-top: 0; }
-.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-.eyebrow::before { content: ''; width: 32px; height: 1.5px; background: var(--gold); }
-.h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.125rem, 4.4vw, 3.75rem); line-height: 1.05; letter-spacing: -0.032em; color: var(--ink-deep); text-wrap: balance; }
-.lede { margin-top: 24px; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--ink-2); max-width: 40rem; text-wrap: pretty; }
-.section .narrow + .wrap { margin-top: clamp(56px, 8vh, 96px); }
-.caption { margin-top: 18px; text-align: center; font-size: 0.9375rem; color: var(--ink-3); }
-
-/* ---------- Hikâye şeridi ---------- */
-.story { margin-top: clamp(88px, 12vh, 140px); }
-.story__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.story__count { font-family: var(--font-display); font-size: 1rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.story__count span { color: var(--gold-ink); }
-.story__nav { display: flex; gap: 10px; }
-.round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform 140ms var(--ease-out), border-color 160ms ease; }
-.round svg { width: 20px; height: 20px; }
-.round:active { transform: scale(0.94); }
-.round:disabled { opacity: 0.35; cursor: default; }
-@media (hover: hover) and (pointer: fine) { .round:not(:disabled):hover { border-color: var(--ink-3); } }
-.story__track {
-  list-style: none; margin: 0; padding: 4px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 28px;
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 1040px); gap: clamp(16px, 2vw, 28px);
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
-  scrollbar-width: none; overscroll-behavior-x: contain;
-}
-.story__track::-webkit-scrollbar { display: none; }
-.story__item { scroll-snap-align: start; }
-.story__cap { margin-top: 16px; font-family: var(--font-display); font-weight: 600; color: var(--ink-deep); font-size: 1.1875rem; letter-spacing: -0.01em; }
-.story__cap span { color: var(--gold-ink); margin-right: 10px; font-variant-numeric: tabular-nums; }
-
-/* ---------- Modül turu (yapışkan pencere) ---------- */
-.tour { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: clamp(32px, 4.5vw, 72px); margin-top: clamp(24px, 4vh, 48px); width: min(100% - 2 * var(--gutter), 1320px); }
-.tour__steps { list-style: none; margin: 0; padding: 0; }
-/* Etkin adım: metin her zaman okunur (AA); vurgu altın çizgiyle ve koyulaşan renkle verilir. */
-.step { position: relative; min-height: 66vh; display: flex; flex-direction: column; justify-content: center; padding: 32px 0 32px 28px; }
-.step::before { content: ''; position: absolute; left: 0; top: calc(50% - 64px); height: 128px; width: 2px; background: var(--gold); transform: scaleY(0); transform-origin: 50% 0; transition: transform 520ms var(--ease-out); }
-.step.is-active::before { transform: none; }
-.step .step__title, .step p:not(.step__no) { color: var(--ink-3); transition: color 300ms ease; }
-.step.is-active .step__title { color: var(--ink); }
-.step.is-active p:not(.step__no) { color: var(--ink-2); }
-.step__no { font-family: var(--font-display); font-size: 0.9375rem; color: var(--gold-ink); font-variant-numeric: tabular-nums; margin-bottom: 10px; }
-.step__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.5rem); letter-spacing: -0.028em; line-height: 1.08; margin-bottom: 16px; }
-.step p:not(.step__no) { max-width: 30rem; }
-.step__note { margin-top: 12px; font-size: 0.9375rem; color: var(--ink-3) !important; }
-.step__shot { display: none; }
-/* Belge & PDF Merkezi bölümü (taslak) */
-.docs { display: grid; gap: clamp(48px, 7vw, 88px); }
-.doc { display: grid; gap: 28px; align-items: center; }
-.doc h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.375rem, 2.4vw, 1.875rem); letter-spacing: -0.02em; color: var(--ink-deep); }
-.doc p { margin-top: 12px; color: var(--ink-2); text-wrap: pretty; }
-.doc ul.bullets { margin: 14px 0 0; padding-left: 1.1em; color: var(--ink-2); display: grid; gap: 6px; }
-.doc .frame img { aspect-ratio: 1553 / 948; }
-.doc .step__note { margin-top: 14px; }
-.benefits { display: grid; gap: 28px; align-items: center; margin-bottom: clamp(48px, 7vw, 88px); }
-.benefits h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.375rem, 2.4vw, 1.875rem); letter-spacing: -0.02em; color: var(--ink-deep); }
-.benefit-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--ink-2); }
-.benefit-list strong { color: var(--ink-deep); font-weight: 600; }
-.benefits .tags { margin-top: 14px; }
-.benefits .step__note { margin-top: 16px; }
-@media (min-width: 961px) { .benefits { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 64px); } }
-@media (min-width: 961px) {
-  .doc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); }
-  .doc:nth-child(even) .doc__text { order: 2; }
-}
-
-.tags { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 30rem; }
-.tags li { font-size: 0.875rem; color: var(--ink-2); padding: 6px 11px; border-radius: 7px; background: var(--surface); border: 1px solid var(--line); }
-/* Pencere dikeyde ortalanır: genişlik ≈ %66 kapsayıcı, yükseklik = genişlik × 9/16 (+ çerçeve ve sayaç). */
-.tour__stage { position: sticky; top: max(84px, calc(50vh - min(66vw, 860px) * 0.28 - 30px)); align-self: start; height: fit-content; margin-top: 12vh; }
-.frame--stage { position: relative; aspect-ratio: auto; }
-.frame--stage .layer { position: absolute; inset: clamp(5px, 0.6vw, 9px); opacity: 0; transform: scale(0.985); transition: opacity 420ms ease, transform 640ms var(--ease-out); }
-.frame--stage .layer:first-child { position: relative; inset: auto; }
-.frame--stage .layer.is-on { opacity: 1; transform: none; }
-.tour__index { margin-top: 18px; text-align: right; font-family: var(--font-display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.tour__index span { color: var(--gold-ink); }
-
-/* ---------- Güven ---------- */
-.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(56px, 8vh, 88px); }
-.trust__item svg { width: 32px; height: 32px; color: var(--navy); margin-bottom: 20px; }
-.trust__item h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.015em; color: var(--ink-deep); margin-bottom: 10px; }
-.trust__item p { color: var(--ink-2); }
-.glass { background: var(--glass); border: 1px solid var(--glass-edge); outline: 1px solid var(--line); outline-offset: -1px; border-radius: var(--r-card); box-shadow: var(--shadow-soft); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); }
-.verify { margin-top: clamp(56px, 8vh, 88px); padding: clamp(24px, 3vw, 40px); display: grid; gap: 14px; }
-.verify h3 { font-family: var(--font-display); font-weight: 600; color: var(--ink-deep); font-size: 1.25rem; letter-spacing: -0.015em; margin-bottom: 6px; }
-.verify p { color: var(--ink-2); }
-.verify__text { margin-bottom: 8px; }
-.code { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 10px 10px 10px 16px; min-width: 0; }
-.code code { font-family: var(--font-mono); font-size: 0.875rem; color: var(--ink); flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.copy { flex: none; font: 500 0.8125rem var(--font-body); color: var(--ink); background: var(--bg-tint); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; min-height: 36px; transition: transform 140ms var(--ease-out); }
-.copy:active { transform: scale(0.96); }
-
-/* ---------- Kurulum ---------- */
-.steps3 { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(56px, 8vh, 88px); margin-bottom: 0; }
-.steps3__no { display: block; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 3.25rem; line-height: 1; color: var(--accent); letter-spacing: -0.04em; margin-bottom: 18px; }
-.steps3 h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.015em; color: var(--ink-deep); margin-bottom: 8px; }
-.steps3 p { color: var(--ink-2); }
-.faq { margin-top: clamp(88px, 12vh, 140px); }
-@media (min-width: 961px) {
-  .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(32px, 4.5vw, 72px); align-items: start; }
-  .faq > * { max-width: none; grid-column: 2; }
-  .faq > .faq__title { grid-column: 1; grid-row: 1 / span 6; padding-top: 14px; }
-}
-.faq__title { font-family: var(--font-display); font-weight: 600; color: var(--ink-deep); font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.035em; margin-bottom: 20px; }
-.faq details { border-bottom: 1px solid var(--line-2); }
-.faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; font-weight: 500; font-size: 1.0625rem; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: translateY(-70%) rotate(45deg); transition: transform 200ms var(--ease-out); }
-.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
-.faq details p { padding: 0 0 22px; color: var(--ink-2); max-width: 44rem; }
-.faq details ul { padding: 0 0 22px 1.25rem; margin: 0; color: var(--ink-2); max-width: 44rem; }
-.faq details li + li { margin-top: 8px; }
-.cta__meta a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
-.verify__note { margin: 10px 0 0; font-size: 0.875rem; color: var(--ink-3); }
-.final { margin-top: clamp(104px, 14vh, 180px); text-align: center; }
-.final__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.5rem); letter-spacing: -0.032em; color: var(--ink-deep); line-height: 1.05; margin-bottom: 36px; }
-.support { max-width: 560px; margin: clamp(72px, 10vh, 112px) auto 0; padding: 28px 32px; text-align: left; }
-.support h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; margin-bottom: 6px; }
-.support__who { color: var(--ink-2); margin-bottom: 14px; }
-.support__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.support__list li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 10px 0 2px; }
-.support__list span { width: 72px; color: var(--ink-3); font-size: 0.9375rem; }
-.support__list a { color: var(--navy); font-weight: 600; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
-@media (hover: hover) and (pointer: fine) { .support__list a:hover { text-decoration: underline; text-underline-offset: 3px; } }
-
-/* ---------- Alt bilgi ---------- */
-.foot { padding: 40px 0 56px; border-top: 1px solid var(--line); background: var(--bg); }
-.foot__in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; font-size: 0.9375rem; color: var(--ink-3); }
-.foot__in .wordmark { color: var(--ink); font-size: 1.0625rem; }
-.foot__in nav { margin-left: auto; display: flex; gap: 24px; }
-.foot__in a { text-decoration: none; color: var(--ink-2); }
-.foot__in a:hover { color: var(--ink); }
-
-/* ---------- Giriş hareketi (JS varsa) ---------- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--d, 0ms); }
-.js .reveal.is-in { opacity: 1; transform: none; }
-
-/* ---------- Duyarlı ---------- */
-@media (max-width: 960px) {
-  /* Telefonda cam bulanıklığı pahalıdır ve arkasında anlamlı içerik yoktur: düz yüzey. */
-  .frame { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
-  .frame--hero { transform: none !important; will-change: auto; }
-  .nav__links { display: none; }
-  .nav .btn--sm { margin-left: auto; }
-  .tour { display: block; }
-  .tour__stage { display: none; }
-  .step { min-height: 0; padding: 0; margin-bottom: 88px; }
-  .step::before { display: none; }
-  .step .step__title { color: var(--ink); }
-  .step p:not(.step__no) { color: var(--ink-2); }
-  .step__shot { display: block; margin-top: 28px; }
-  .trust, .steps3 { grid-template-columns: 1fr; }
-  .foot__in nav { margin-left: 0; }
-}
-@media (max-width: 560px) {
-  .hero__mark { width: 52px; height: 52px; margin-bottom: 22px; }
-  .btn--lg { padding: 15px 24px; }
-  .code { flex-direction: column; align-items: stretch; }
-  .copy { align-self: flex-end; }
-  .story__track { grid-auto-columns: 86vw; }
-  .story__nav { display: none; }
-}
-
-/* ---------- Erişilebilirlik tercihleri ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .js .reveal { transform: none; transition: opacity 300ms ease; }
-  .frame--hero { transform: none !important; }
-  .frame--stage .layer { transform: none; transition: opacity 200ms ease; }
-  .step::before { transition: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .frame, .glass, .nav.is-stuck { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
-}
-@media (prefers-contrast: more) {
-  :root { --line: rgba(12, 26, 43, 0.3); --line-2: rgba(12, 26, 43, 0.45); --ink-2: #1f2a37; --ink-3: #3d4a5a; }
-}
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -340,378 +23,424 @@ h1, h2, h3, p { margin: 0; }
   <header class="nav" id="nav">
     <div class="nav__in">
       <a class="nav__brand" href="#ust" aria-label="TKGMNetChat, sayfanın başı">
-        <img src="assets/logo-tk.png" alt="" width="28" height="28">
-        <span class="wordmark"><b>TKGM</b>NetChat</span>
+        <img src="assets/logo-tk.png" alt="" width="30" height="30">
+        <span><b>TKGM</b>NetChat</span>
       </a>
       <nav class="nav__links" aria-label="Sayfa bölümleri">
-        <a href="#giris">Giriş</a>
+        <a href="#nedir">Nedir?</a>
         <a href="#moduller">Modüller</a>
-        <a href="#belge">Belge Merkezi</a>
-        <a href="#guven">Güvenlik</a>
         <a href="#kurulum">Kurulum</a>
+        <a href="#sss">Sık sorulanlar</a>
       </nav>
-      <a class="btn btn--sm" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest">İndir</a>
+      <a class="btn btn--sm nav__cta" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe">Hızlı Kurulum</a>
     </div>
   </header>
 
   <main id="icerik">
-    <!-- a) HERO -->
+    <!-- HERO: önce uygulamanın ne olduğu -->
     <section class="hero" id="ust" aria-labelledby="hero-title">
-      <div class="wrap hero__copy">
-        <img class="hero__mark" src="assets/logo-tk.png" alt="" width="72" height="72">
-        <p class="eyebrow">TKGMNetChat · Windows uygulaması</p>
-        <h1 id="hero-title" class="hero__title">
-          <span class="hero__title-top">Geçmişten Geleceğe...</span>
-          <span>Bir Sohbetten</span>
-          <span><em>Çok Daha Fazlası</em></span>
-        </h1>
-        <p class="hero__sub">Mesajlaşma, belge ve PDF işleri, mevzuat ve günlük araçlar. Tek bir Windows uygulamasında.</p>
+      <div class="wrap">
+        <img class="hero__mark" src="assets/logo-tk.png" alt="" width="64" height="64">
+        <p class="hero__tag">Tapu ve Kadastro çalışanları için</p>
+        <h1 id="hero-title" class="hero__title"><span>Güvenli kurum içi</span> <span><em>iletişim ve</em></span> <span><em>belge platformu.</em></span></h1>
+        <p class="hero__sub">TKGMNetChat; ofis arkadaşlarınızla güvenle yazışmanız, belge ve PDF işlerinizi yürütmeniz ve gün içinde sık kullandığınız araçlara tek pencereden ulaşmanız için hazırlanmış bir Windows uygulamasıdır.</p>
+        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120">
         <div class="cta">
-          <a class="btn btn--lg" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest">
+          <a class="btn btn--lg" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe">
             <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Windows için indir
+            Hızlı Kurulum (~1 MB)
           </a>
-          <p class="cta__meta"><span data-version>v1.0.10</span> · Hızlı Kurulum (~<span data-size>1 MB</span>) · Windows 10 ve 11, 64 bit</p>
-          <p class="cta__meta">Uygulama kurulum sırasında İnternet’ten indirilir. İnternetsiz kurmak için: <a data-full href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/download/v1.0.10/TKGMNetChat-Setup-1.0.10.exe">Tam kurulum dosyası (<span data-full-size>293 MB</span>)</a></p>
+          <p class="cta__meta"><span data-version>v1.0.11</span> · Windows 10 ve 11, 64 bit · Uygulama kurulum sırasında indirilir</p>
         </div>
       </div>
-      <div class="wrap wrap--wide hero__stage">
-        <figure class="frame frame--hero" id="hero-frame">
+      <div class="wrap hero__stage">
+        <figure class="frame frame--hero">
           <img src="assets/shots/ana-sayfa-1600.webp"
-               srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w, assets/shots/ana-sayfa-2400.webp 2400w"
-               sizes="(min-width: 1320px) 1240px, 92vw" width="1920" height="1080" fetchpriority="high"
+               srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w"
+               sizes="(min-width: 1240px) 1180px, 92vw" width="1920" height="1080" fetchpriority="high"
                alt="TKGMNetChat ana sayfası: solda modül menüsü, ortada kısayollar, duyurular ve günün özeti.">
         </figure>
       </div>
     </section>
 
-    <!-- b) GİRİŞ DENEYİMİ -->
-    <section class="section" id="giris" aria-labelledby="giris-title">
-      <div class="wrap narrow reveal">
-        <p class="eyebrow">01 / Mülkiyetin Hafızası</p>
-        <h2 id="giris-title" class="h2">Her açılış, <em>kısa bir hikâyeyle</em> başlar.</h2>
-        <p class="lede">Uygulama, beş bölümlük bir anlatıyla açılır: kâtibin masasındaki haritadan bugünün kentine. İsterseniz izleyin, isterseniz tek tıkla girişe geçin.</p>
+    <!-- 01 NEDİR: sade anlatım -->
+    <section class="section section--tint" id="nedir" aria-labelledby="nedir-title">
+      <div class="wrap head reveal">
+        <p class="eyebrow">Ne işe yarar?</p>
+        <h2 id="nedir-title" class="h2">Bir ofisin günlük işi, <em>tek uygulamada.</em></h2>
+        <p class="lede">Sabah girer, kimin çevrimiçi olduğunu görür, bir arkadaşınıza yazarsınız. Bir Resmi Senet belgesini düzeltir, ilmühaber hazırlar ya da tapu harcını hesaplarsınız. Hepsi aynı pencerede durur; ayrı ayrı program aramak zorunda kalmazsınız.</p>
+        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120" loading="lazy">
       </div>
-      <div class="wrap reveal">
-        <figure class="frame">
-          <img src="assets/shots/giris-1600.webp"
-               srcset="assets/shots/giris-960.webp 960w, assets/shots/giris-1600.webp 1600w, assets/shots/giris-2400.webp 2400w"
-               sizes="(min-width: 1320px) 1240px, 92vw" width="1920" height="1080" loading="lazy" decoding="async"
-               alt="Kurumsal giriş ekranı: ortada sicil numarası ve parola alanları, Sisteme Gir ve Davet Kodum Var düğmeleri.">
-        </figure>
-        <p class="caption">Giriş ekranı. Sicil numaranız ve parolanızla girersiniz.</p>
+      <div class="wrap values">
+        <article class="value reveal">
+          <img class="kosebent kosebent--tr" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
+          <h3>İletişim güvende</h3>
+          <p>Birebir ve grup yazışmaları, dosya paylaşımı, sesli not, sesli ve görüntülü arama, ekran paylaşımı ve uzaktan yardım. Mesaj ve dosya içerikleri şifrelenerek gider.</p>
+        </article>
+        <article class="value reveal">
+          <img class="kosebent kosebent--tr" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
+          <h3>Belgeler bilgisayarınızda kalır</h3>
+          <p>Belge &amp; PDF Merkezi'ndeki düzeltme, tarama, sıkıştırma ve ilmühaber işleri bilgisayarınızda yapılır; belgeleriniz bir sunucuya yüklenmez. Orijinal dosyanıza dokunulmaz.</p>
+        </article>
+        <article class="value reveal">
+          <img class="kosebent kosebent--tr" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
+          <h3>Günlük işler elden geldiğince hızlı</h3>
+          <p>Hazır cevap şablonları, tapu hesapları, mevzuat bankası, TK-Asistan, namaz vakitleri ve Kur'an-ı Kerim aynı menüde; sık kullandığınız ekranlara tek tıkla ulaşırsınız.</p>
+        </article>
       </div>
-
-      <div class="story" aria-label="Giriş hikâyesinin bölümleri">
-        <div class="story__head wrap">
-          <p class="story__count" aria-hidden="true"><span id="story-now">01</span> / 05</p>
-          <div class="story__nav">
-            <button type="button" class="round" data-story="-1" aria-label="Önceki bölüm"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="round" data-story="1" aria-label="Sonraki bölüm"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
-        <ol class="story__track" id="story-track" tabindex="0" aria-label="Hikâye bölümleri, yatay kaydırılabilir">
-          <li class="story__item">
-            <figure class="frame frame--flat"><img src="assets/shots/hikaye-1-1600.webp" srcset="assets/shots/hikaye-1-960.webp 960w, assets/shots/hikaye-1-1600.webp 1600w" sizes="(min-width: 1200px) 1040px, 84vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Hikâyenin ilk bölümü: masasında harita çizen bir kâtip, arkada boğaz ve dağlar."></figure>
-            <p class="story__cap"><span>01</span> Bir Sohbetten Fazlası</p>
-          </li>
-          <li class="story__item">
-            <figure class="frame frame--flat"><img src="assets/shots/hikaye-2-1600.webp" srcset="assets/shots/hikaye-2-960.webp 960w, assets/shots/hikaye-2-1600.webp 1600w" sizes="(min-width: 1200px) 1040px, 84vw" width="1920" height="1080" loading="lazy" decoding="async" alt="İkinci bölüm, Güçlü Modüller: sahne kente doğru açılır."></figure>
-            <p class="story__cap"><span>02</span> Güçlü Modüller</p>
-          </li>
-          <li class="story__item">
-            <figure class="frame frame--flat"><img src="assets/shots/hikaye-3-1600.webp" srcset="assets/shots/hikaye-3-960.webp 960w, assets/shots/hikaye-3-1600.webp 1600w" sizes="(min-width: 1200px) 1040px, 84vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Üçüncü bölüm, Ortak Çalışma Alanı: tarihî harita ile bugünün kenti yan yana."></figure>
-            <p class="story__cap"><span>03</span> Ortak Çalışma Alanı</p>
-          </li>
-          <li class="story__item">
-            <figure class="frame frame--flat"><img src="assets/shots/hikaye-4-1600.webp" srcset="assets/shots/hikaye-4-960.webp 960w, assets/shots/hikaye-4-1600.webp 1600w" sizes="(min-width: 1200px) 1040px, 84vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Dördüncü bölüm, Belgeler Konuşmanın Parçası: kentin üzerinde parsel çizgileri."></figure>
-            <p class="story__cap"><span>04</span> Belgeler Konuşmanın Parçası</p>
-          </li>
-          <li class="story__item">
-            <figure class="frame frame--flat"><img src="assets/shots/hikaye-5-1600.webp" srcset="assets/shots/hikaye-5-960.webp 960w, assets/shots/hikaye-5-1600.webp 1600w" sizes="(min-width: 1200px) 1040px, 84vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Beşinci bölüm, Kurumsal Hafıza: hikâye giriş ekranına bağlanır."></figure>
-            <p class="story__cap"><span>05</span> Kurumsal Hafıza</p>
-          </li>
-        </ol>
-      </div>
+      <p class="wrap note">Uygulama bir personelin gönüllü çalışmasıdır; TKGM'nin resmî uygulaması değildir.</p>
     </section>
 
-    <!-- c) MODÜLLER -->
-    <section class="section section--tint" id="moduller" aria-labelledby="mod-title">
-      <div class="wrap narrow reveal">
-        <p class="eyebrow">02 / Modüller</p>
-        <h2 id="mod-title" class="h2">Her iş için bir modül. <em>Hepsi tek pencerede.</em></h2>
-        <p class="lede">Kaydırdıkça uygulamanın gerçek ekranlarını görün.</p>
+    <!-- 02 MODÜLLER VE ARAÇLAR -->
+    <section class="section" id="moduller" aria-labelledby="mod-title">
+      <div class="wrap head reveal">
+        <p class="eyebrow">Modüller ve araçlar</p>
+        <h2 id="mod-title" class="h2">Her ekranın <em>ne işe yaradığı.</em></h2>
+        <p class="lede">Aşağıdaki görüntüler uygulamanın gerçek ekranlarıdır; kişiler, mesajlar ve belgeler deneme amaçlı uydurma verilerle gösterilmiştir.</p>
+        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120" loading="lazy">
       </div>
 
-      <div class="wrap tour">
-        <ol class="tour__steps" id="tour-steps">
-          <li class="step" data-shot="ana-sayfa" data-alt="Ana sayfa: kısayollar, duyurular ve günün özeti.">
-            <p class="step__no">01</p><h3 class="step__title">Ana Sayfa</h3>
-            <p>Güne tek ekrandan başlayın. Kısayollar, duyurular ve çevrimiçi çalışma arkadaşları bir arada. Düzeni sürükleyip bırakarak kendinize göre ayarlayın.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/ana-sayfa-960.webp" srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Ana sayfa: kısayollar, duyurular ve günün özeti."></figure>
-          </li>
-          <li class="step" data-shot="ag-haritasi" data-alt="Ağ Haritası: yerel ağ görünümü ve Türkiye geneli çevrimiçi kullanıcı listesi. Kişi bilgisi örnekle değiştirildi.">
-            <p class="step__no">02</p><h3 class="step__title">Ağ Haritası</h3>
-            <p>Kimin çevrimiçi olduğunu canlı bir listede, son görülme bilgisiyle görün.</p>
-            <p class="step__note">Yerel ağ harita görünümü geliştiriliyor. Bu sürümde canlı liste hazır.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/ag-haritasi-960.webp" srcset="assets/shots/ag-haritasi-960.webp 960w, assets/shots/ag-haritasi-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Ağ Haritası: yerel ağ görünümü ve Türkiye geneli çevrimiçi kullanıcı listesi. Kişi bilgisi örnekle değiştirildi."></figure>
-          </li>
-          <li class="step" data-shot="messenger" data-alt="Messenger: bir sohbet; mesajlar, paylaşılan PDF dosyası ve bir anket, üstte arama düğmeleri.">
-            <p class="step__no">03</p><h3 class="step__title">Messenger</h3>
-            <p>Birebir ve grup sohbetleri. Dosya, sesli not ve anket gönderin; sesli ve görüntülü arayın, ekranınızı paylaşın. Mesaj ve dosya içerikleri şifrelenir.</p>
-            <p class="step__note">Görseldeki kişiler ve mesajlar örnektir.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/messenger-960.webp" srcset="assets/shots/messenger-960.webp 960w, assets/shots/messenger-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Messenger: bir sohbet; mesajlar, paylaşılan PDF dosyası ve bir anket, üstte arama düğmeleri."></figure>
-          </li>
-          <li class="step" data-shot="muzik" data-alt="Müzik Çalar: radyo istasyonları, türe göre filtre ve seçili istasyon.">
-            <p class="step__no">04</p><h3 class="step__title">Müzik Çalar</h3>
-            <p>Çalışırken arka planda radyo ve müzik. Yüzlerce istasyon, türe ve ülkeye göre filtre, favoriler. YouTube’dan da müzik açabilirsiniz.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/muzik-960.webp" srcset="assets/shots/muzik-960.webp 960w, assets/shots/muzik-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Müzik Çalar: radyo istasyonları, türe göre filtre ve seçili istasyon."></figure>
-          </li>
-          <li class="step" data-shot="tapu-hesaplari" data-alt="Tapu Hesapları: 3/8 pay hesabı, hisse dağılımı ve taşınmaz özeti.">
-            <p class="step__no">05</p><h3 class="step__title">Tapu Hesapları</h3>
-            <p>Pay/payda, hisse dağılımı, miras ve tapu harcı hesapları. 3/8 gibi kesirli girişleri anlar, sonucu tek tıkla kopyalarsınız.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/tapu-hesaplari-960.webp" srcset="assets/shots/tapu-hesaplari-960.webp 960w, assets/shots/tapu-hesaplari-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Tapu Hesapları: 3/8 pay hesabı, hisse dağılımı ve taşınmaz özeti."></figure>
-          </li>
-          <li class="step" data-shot="belge-pdf" data-alt="Belge ve PDF Merkezi başlangıç ekranı: PDF aç, oluştur, tara, ilmühaber hazırla ve boyut düşür.">
-            <p class="step__no">06</p><h3 class="step__title">Belge &amp; PDF Merkezi</h3>
-            <p>Belgenin bütün yolculuğu tek yerde: tarayın, okuyun, düzenleyin, gönderin.</p>
-            <ul class="tags" aria-label="Belge ve PDF Merkezi yetenekleri">
-              <li>Tarama</li><li>Metin tanıma (OCR)</li><li>PDF düzenleme</li><li>Damga</li><li>İmza</li><li>Filigran</li><li>İlmühaber</li><li>Sıkıştırma</li><li>Görsel iyileştirme</li>
-            </ul>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/belge-pdf-960.webp" srcset="assets/shots/belge-pdf-960.webp 960w, assets/shots/belge-pdf-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Belge ve PDF Merkezi başlangıç ekranı: PDF aç, oluştur, tara, ilmühaber hazırla ve boyut düşür."></figure>
-          </li>
-          <li class="step" data-shot="mevzuat" data-alt="Mevzuat Bankası: kategorilere ayrılmış mevzuat listesi ve arama alanı.">
-            <p class="step__no">07</p><h3 class="step__title">Mevzuat Bankası</h3>
-            <p>Kanun, yönetmelik, genelge ve talimatlar kategori kategori. Adıyla arayın, yan panelde okuyun ya da PDF Merkezi’nde açın. Liste günde bir kez denetlenir.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/mevzuat-960.webp" srcset="assets/shots/mevzuat-960.webp 960w, assets/shots/mevzuat-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Mevzuat Bankası: kategorilere ayrılmış mevzuat listesi ve arama alanı."></figure>
-          </li>
-          <li class="step" data-shot="namaz" data-alt="Namaz Vakitleri: günün vakitleri ve sonraki vakte kalan süre.">
-            <p class="step__no">08</p><h3 class="step__title">Namaz Vakitleri</h3>
-            <p>İl ve ilçenize göre Diyanet vakitleri ve sonraki vakte kalan süre. Zikirmatik ve kaza namazı çizelgesi de burada.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/namaz-960.webp" srcset="assets/shots/namaz-960.webp 960w, assets/shots/namaz-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Namaz Vakitleri: günün vakitleri ve sonraki vakte kalan süre."></figure>
-          </li>
-          <li class="step" data-shot="tk-asistan" data-alt="TK-Asistan bağlantı ekranı: kendi Google anahtarınızla üç adımda bağlanma.">
-            <p class="step__no">09</p><h3 class="step__title">TK-Asistan</h3>
-            <p>Google Gemini ile çalışan yardımcı. Kendi anahtarınızla çalışır; anahtar yalnızca sizin bilgisayarınızda saklanır.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/tk-asistan-960.webp" srcset="assets/shots/tk-asistan-960.webp 960w, assets/shots/tk-asistan-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TK-Asistan bağlantı ekranı: kendi Google anahtarınızla üç adımda bağlanma."></figure>
-          </li>
-          <li class="step" data-shot="hazircevap" data-alt="TK-HazırCevap: kategorilere ayrılmış hazır yanıt şablonları.">
-            <p class="step__no">10</p><h3 class="step__title">TK-HazırCevap</h3>
-            <p>Sık yazılan yanıtlar hazır: bilgilendirme, eksik evrak, hatalı evrak ve başvuru kapatma. Seçin, kopyalayın, gönderin.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/hazircevap-960.webp" srcset="assets/shots/hazircevap-960.webp 960w, assets/shots/hazircevap-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TK-HazırCevap: kategorilere ayrılmış hazır yanıt şablonları."></figure>
-          </li>
-          <li class="step" data-shot="kuran" data-alt="Kur’an-ı Kerim: Arapça metin ve Türkçe meal yan yana.">
-            <p class="step__no">11</p><h3 class="step__title">Kur’an-ı Kerim</h3>
-            <p>Arapça metin ve Türkçe meal yan yana. Sesli dinleyin, not alın, favorilerinizi işaretleyin.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/kuran-960.webp" srcset="assets/shots/kuran-960.webp 960w, assets/shots/kuran-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Kur’an-ı Kerim: Arapça metin ve Türkçe meal yan yana."></figure>
-          </li>
-          <li class="step" data-shot="yonetim" data-alt="Yönetim Merkezi: kullanıcılar, roller ve onaylar ekranı. Kişi bilgileri örnek değerlerle değiştirildi.">
-            <p class="step__no">12</p><h3 class="step__title">Yönetim Merkezi</h3>
-            <p>Yalnızca yetkili yöneticiler için: kullanıcılar, roller, bekleyen onaylar ve işlemlerin denetim kaydı.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/yonetim-960.webp" srcset="assets/shots/yonetim-960.webp 960w, assets/shots/yonetim-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Yönetim Merkezi: kullanıcılar, roller ve onaylar ekranı. Kişi bilgileri örnek değerlerle değiştirildi."></figure>
-          </li>
-          <li class="step" data-shot="profil" data-alt="Profil ve Ayarlar: kimlik, iletişim, şifre ve sürüm bilgisi. Sicil ve e-posta gizlendi.">
-            <p class="step__no">13</p><h3 class="step__title">Profil &amp; Ayarlar</h3>
-            <p>Fotoğraf, iletişim bilgileri, durum ve şifre. Uygulama sürümünü ve güncellemeleri buradan denetleyin.</p>
-            <figure class="frame frame--flat step__shot"><img src="assets/shots/profil-960.webp" srcset="assets/shots/profil-960.webp 960w, assets/shots/profil-1600.webp 1600w" sizes="92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Profil ve Ayarlar: kimlik, iletişim, şifre ve sürüm bilgisi. Sicil ve e-posta gizlendi."></figure>
-          </li>
-        </ol>
-        <div class="tour__stage" aria-hidden="true">
-          <figure class="frame frame--stage" id="tour-frame"></figure>
-          <p class="tour__index"><span id="tour-now">01</span> / 13</p>
-        </div>
-      </div>
-    </section>
+      <div class="wrap cards">
+        <!-- Ana Sayfa -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/ana-sayfa-1600.webp" srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Ana Sayfa: kısayollar, duyurular ve çevrimiçi çalışma arkadaşları."></figure></div>
+          <div class="card__body">
+            <p class="card__no">01</p>
+            <h3>Ana Sayfa</h3>
+            <p>Uygulamayı açtığınızda günün özeti sizi karşılar: duyurular, sık kullanılan kısayollar ve çevrimiçi çalışma arkadaşları. Arama kutusundan uygulama içindeki kişi ve araçları bulabilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Ana Sayfa</em>'yı seçin. Bir kısayola tıklayarak ilgili modüle geçin; üstteki arama kutusuna yazmaya başlayın.</p>
+          </div>
+        </article>
 
-    <!-- BELGE & PDF MERKEZİ (taslak) -->
-    <section class="section" id="belge" aria-labelledby="belge-title">
-      <div class="wrap narrow reveal">
-        <p class="eyebrow">Öne çıkan</p>
-        <h2 id="belge-title" class="h2">Belge &amp; PDF Merkezi. <em>Kâğıt işi, tek pencerede.</em></h2>
-        <p class="lede">Belgeleriniz bilgisayarınızdan çıkmaz. Orijinal dosyaya dokunulmaz; yapılan her değişiklik görünür ve geri alınabilir.</p>
-      </div>
-      <div class="wrap benefits">
-        <figure class="frame frame--flat benefits__shot"><img src="assets/shots/belge-merkez-960.webp" srcset="assets/shots/belge-merkez-960.webp 960w, assets/shots/belge-merkez-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Belge ve PDF Merkezi başlangıç ekranı: PDF Aç, PDF Oluştur, Tara, Resmi Senet Düzenle, İlmühaber Hazırla ve PDF Boyut Düşür düğmeleri."></figure>
-        <div class="benefits__text">
-          <h3>Neler yapabilirsiniz?</h3>
-          <ul class="tags" aria-label="Belge ve PDF Merkezi ile yapılabilenler">
-            <li>Resmi Senet düzenleme</li><li>Belge sırası</li><li>İlmühaber</li><li>PDF sıkıştırma</li><li>PDF birleştirme</li>
-          </ul>
-          <ul class="benefit-list">
-            <li><strong>Zaman kazandırır.</strong> Tekrarlayan düzeltme ve hazırlık işleri tek tıkla yapılır.</li>
-            <li><strong>Tek yerden yönetilir.</strong> Düzenleme, sıkıştırma ve birleştirme aynı pencerededir.</li>
-            <li><strong>Belgeler bilgisayarınızda kalır.</strong> Dosyalarınız bir sunucuya yüklenmez.</li>
-          </ul>
-          <p class="step__note">Bağımsız geliştirilmiştir, resmî bir kurum uygulaması değildir.</p>
-        </div>
-      </div>
-      <div class="wrap docs">
-        <article class="doc">
-          <div class="doc__text">
-            <h3>Resmi Senet düzenleme</h3>
-            <p>TAKBİS’ten aldığınız Resmi Senet, Tescil İstem Belgesi ve TSM Onamı dosyasını seçin; yazım, noktalama ve sayfa düzeni tek tıkla düzeltilir.</p>
-            <ul class="bullets">
-              <li>Değişen her yer önizlemede renkle gösterilir; istediğinizi tek tek geri alırsınız.</li>
-              <li>Hukuki bölümlere (şerh, beyan, ipotek, irtifak gibi) dokunmaz.</li>
-              <li>Düzenlenebilir Word ve PDF çıktısı verir; imza boşlukları ve sayfa geçişleri Word’de elle ayarlanabilir.</li>
+        <!-- Messenger (wide) -->
+        <article class="card card--wide reveal" id="card-messenger">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/messenger-1600.webp" srcset="assets/shots/messenger-960.webp 960w, assets/shots/messenger-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Messenger: birebir sohbet, paylaşılan PDF dosyası ve mesaj yazma alanı."></figure></div>
+          <div class="card__body">
+            <p class="card__no">02</p>
+            <h3>Messenger</h3>
+            <p>Ofis arkadaşlarınızla birebir veya grup halinde yazışırsınız. Sohbete dosya (PDF, belge, görsel) ekleyebilir, mikrofonu basılı tutup sesli not gönderebilir, sesli ve görüntülü arayabilirsiniz. Ekranınızı paylaşabilir ya da bir arkadaşınızdan uzaktan yardım isteyebilirsiniz; izin verdiğinizde karşı taraf ekranınızdaki bir sorunu sizin adınıza düzeltebilir.</p>
+            <ul class="tags" aria-label="Messenger özellikleri">
+              <li>Sohbet</li><li>Dosya</li><li>Sesli not</li><li>Arama</li><li>Uzaktan yardım</li>
             </ul>
-            <p class="step__note">Sınırlar: Microsoft Word 2010 veya üzeri gerekir. Çok uzun belgelerde düzeltme birkaç dakika sürebilir. Kaydetmeden önce belgeyi gözden geçirmek size aittir.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Messenger</em>'a geçin, kişiyi seçin ve alttaki yazma alanına yazın. Dosya için ataç düğmesini, sesli not için mikrofonu, arama için üstteki telefon/kamera düğmelerini kullanın.</p>
           </div>
-          <figure class="frame frame--flat"><img src="assets/shots/belge-resmi-senet-960.webp" srcset="assets/shots/belge-resmi-senet-960.webp 960w, assets/shots/belge-resmi-senet-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1600" height="977" loading="lazy" decoding="async" alt="Resmi Senet düzenleme ekranı: üstte düğmeler, solda uydurma verili deneme belgesinin düzeltilmiş çıktı sayfası, sağda Değişiklikler, Uyarılar ve Kontrol özeti sekmeleri. Ad, numara ve adresler uydurmadır."></figure>
         </article>
-        <article class="doc">
-          <div class="doc__text">
-            <h3>Belge Sırası</h3>
-            <p>Birden fazla belgeyi sıraya ekleyin; siz başka işinize devam ederken belgeler sırayla düzeltilir. Her belgenin durumu listede görünür, hazır olanı tek tıkla açarsınız.</p>
-            <p class="step__note">Belgeler tek tek işlenir; sıra uzadıkça bekleme süresi uzar.</p>
+
+        <!-- Ağ Haritası -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/ag-haritasi-1600.webp" srcset="assets/shots/ag-haritasi-960.webp 960w, assets/shots/ag-haritasi-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Ağ Haritası: Türkiye geneli çevrimiçi kullanıcı listesi."></figure></div>
+          <div class="card__body">
+            <p class="card__no">03</p>
+            <h3>Ağ Haritası</h3>
+            <p>Kimin çevrimiçi olduğunu canlı bir listede görürsünüz. Aynı ofis ağındaki arkadaşlarınızı bulur, birine tıklayıp mesaj gönderebilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Ağ Haritası</em>'nı açın; listeden bir kişiyi seçip mesaj gönderin. Bağlantı sorunu varsa Ağ Tanılama ekranından durumu kontrol edebilirsiniz.</p>
           </div>
-          <figure class="frame frame--flat"><img src="assets/shots/belge-sirasi-960.webp" srcset="assets/shots/belge-sirasi-960.webp 960w, assets/shots/belge-sirasi-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1600" height="977" loading="lazy" decoding="async" alt="Belge Sırası: dört deneme belgesi tek satırlık kartlarda listelenmiş; her satırda ad, tür, Hazır durumu ile Aç ve Sıradan çıkar düğmeleri var."></figure>
         </article>
-        <article class="doc">
-          <div class="doc__text">
+
+        <!-- Belge & PDF Merkezi (wide giriş) -->
+        <article class="card card--wide reveal" id="belge-merkezi">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/belge-merkez-1600.webp" srcset="assets/shots/belge-merkez-960.webp 960w, assets/shots/belge-merkez-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Belge ve PDF Merkezi başlangıç ekranı: PDF Aç, PDF Oluştur, Tara, Resmi Senet Düzenle, İlmühaber Hazırla ve PDF Boyut Düşür."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04</p>
+            <h3>Belge &amp; PDF Merkezi</h3>
+            <p>Belgenin bütün yolculuğu tek yerde toplanır: PDF açar, oluşturur, tarar, düzenler ve paylaşırsınız. Araçların hepsi aynı başlangıç ekranından açılır; işlemler bilgisayarınızda yapılır.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Belge &amp; PDF Merkezi</em>'ni seçin, açmak istediğiniz aracın düğmesine basın. Dosyayı ekrana sürükleyip bırakmanız da yeterlidir.</p>
+          </div>
+        </article>
+
+        <!-- Resmi Senet -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/resmi-senet-1600.webp" srcset="assets/shots/resmi-senet-960.webp 960w, assets/shots/resmi-senet-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Resmi Senet Düzenle: düzeltilmiş belgenin canlı önizlemesi, değişiklik listesi ve sağ panel."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.1</p>
+            <h3>Resmi Senet / Tescil İstem düzeltme</h3>
+            <p>TAKBİS'ten aldığınız Resmi Senet, Tescil İstem Belgesi veya TSM Onamı'nı seçersiniz; yazım, boşluk ve sayfa düzeni düzeltmeleri yapılır. Değişen yerler renkle gösterilir, istemediğinizi geri alırsınız; hukuki bölümlere dokunulmaz.</p>
+            <p><b>Nasıl kullanılır:</b> <em>Resmi Senet Düzenle</em>'yi açın, belgeyi seçin. Önizlemeyi <em>Görüntüle</em> ile izleyin; Word veya PDF olarak kaydedin. Resmi Senet için bilgisayarınızda Microsoft Word 2010 veya üzeri yüklü olmalıdır.</p>
+          </div>
+        </article>
+
+        <!-- Resmi Senet Düzenle -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/resmi-senet-duzenle-1600.webp" srcset="assets/shots/resmi-senet-duzenle-960.webp 960w, assets/shots/resmi-senet-duzenle-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Resmi Senet Düzenle: düzenlenebilir sayfa, üstte yazı biçimi araç çubuğu."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.2</p>
+            <h3>Düzenle</h3>
+            <p>Belgenin üzerinde doğrudan yazı yazabilir, bir paragrafı düzeltebilir ya da tablo sütun genişliğini fareyle sürükleyerek değiştirebilirsiniz. Yaptığınız her değişiklik geri alınabilir; uygulanmadan önce dokunulmuş sonucu görmezsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Belgeyi açtıktan sonra üstteki <em>Düzenle</em> düğmesine basın. Yazıya tıklayıp düzenleyin; değişiklikleri <em>Uygula</em> ile belgeye aktarın.</p>
+          </div>
+        </article>
+
+        <!-- Resmi Senet Yazdır -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/resmi-senet-yazdir-1600.webp" srcset="assets/shots/resmi-senet-yazdir-960.webp 960w, assets/shots/resmi-senet-yazdir-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Yazdır ekranı: sayfa önizlemesi, yazıcı seçimi ve kopya sayısı."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.3</p>
+            <h3>Yazdır</h3>
+            <p>Belgeyi gözünüzdeki gibi önizleyip doğrudan seçtiğiniz yazıcıya gönderirsiniz. Yazıcı, kopya sayısı ve sayfa aralığı aynı ekranda seçilir; son seçilen yazıcı hatırlanır.</p>
+            <p><b>Nasıl kullanılır:</b> Belge açıkken üstteki <em>Yazdır</em> düğmesine basın. Yazıcıyı seçin ve yazdırın; “Microsoft Print to PDF” seçerseniz belge doğrudan dosyaya kaydedilir.</p>
+          </div>
+        </article>
+
+        <!-- PDF düzenleyici -->
+        <article class="card card--wide reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/pdf-duzenle-1600.webp" srcset="assets/shots/pdf-duzenle-960.webp 960w, assets/shots/pdf-duzenle-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="PDF düzenleyici: açık bir PDF, sayfa küçük resimleri ve sağda araç sekmeleri."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.4</p>
+            <h3>PDF düzenleyici ve sekmeleri</h3>
+            <p>Herhangi bir PDF'i açıp metnini düzenleyebilir, sayfalarını sıralayabilir, döndürebilir, silebilir veya yeni sayfa ekleyebilirsiniz. Sağdaki sekmelerden imza, damga ve filigran ekleyebilir, dosyaları birleştirebilir ya da ayırabilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Belge Merkezi'nden <em>PDF Aç</em> ile dosyayı seçin. Sağ paneldeki sekmelerden yapmak istediğiniz işlemi seçin; bitince <em>Kaydet</em>'e basın.</p>
+          </div>
+        </article>
+
+        <!-- OCR -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/ocr-1600.webp" srcset="assets/shots/ocr-960.webp 960w, assets/shots/ocr-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="OCR sekmesi: taranmış belgedeki yazıyı tanıma ekranı."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.5</p>
+            <h3>OCR (metin tanıma)</h3>
+            <p>Taranmış bir belgenin içindeki yazıyı tanır ve belgeyi aranabilir, kopyalanabilir hale getirir. Türkçe ve İngilizce metinleri tanır.</p>
+            <p><b>Nasıl kullanılır:</b> Belgeyi açın, sağ paneldeki <em>OCR</em> sekmesine geçin ve tanımayı başlatın. İşlem bitince sayfadaki yazıyı arayabilir veya seçip kopyalayabilirsiniz.</p>
+          </div>
+        </article>
+
+        <!-- PDF Boyut Düşür -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/boyut-dusur-1600.webp" srcset="assets/shots/boyut-dusur-960.webp 960w, assets/shots/boyut-dusur-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="PDF Boyut Düşür: sıkıştırma profilleri, önce ve sonra önizlemesi, KEP uygunluk bilgisi."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.6</p>
             <h3>PDF Boyut Düşür</h3>
-            <p>Büyük PDF’leri e-posta ve KEP gönderimi için küçültün. Uygulama PTT KEP’in 100 MB sınırı gözetilerek hazırlanmıştır.</p>
-            <p class="step__note">Küçülme oranı belgenin içeriğine (taranmış sayfa, görsel yoğunluğu) göre değişir.</p>
+            <p>Büyük PDF'leri e-posta veya KEP gönderimi için küçültür. İşlem öncesi ve sonrası yan yana gösterilir; PTT KEP'in 100 MB sınırı gözetilir. Orijinal dosyanıza dokunulmaz.</p>
+            <p><b>Nasıl kullanılır:</b> <em>PDF Boyut Düşür</em>'ü açın, PDF'i seçin ve uygun profili işaretleyin. <em>Sıkıştır ve kaydet</em> ile önizlemeyi kontrol edip yeni dosyayı kaydedin.</p>
           </div>
-          <figure class="frame frame--flat"><img src="assets/shots/belge-boyut-dusur-960.webp" srcset="assets/shots/belge-boyut-dusur-960.webp 960w, assets/shots/belge-boyut-dusur-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1600" height="977" loading="lazy" decoding="async" alt="PDF Boyut Düşür ekranı: solda sıkıştırma profilleri, ortada orijinal ve sıkıştırılmış sayfanın yan yana önizlemesi, sağda KEP üst sınırı ayarı."></figure>
         </article>
-        <article class="doc">
-          <div class="doc__text">
-            <h3>Sıkıştırma sonucu</h3>
-            <p>İşlem bitince önce ve sonra boyutu, tasarruf oranı ve KEP gönderimine uygunluk tek bakışta görünür. Sonucu indirebilir, PDF Merkezi’nde inceleyebilir ya da Messenger’da paylaşabilirsiniz.</p>
-            <p class="step__note">Görseldeki sayılar uydurma bir deneme dosyasına aittir.</p>
+
+        <!-- Belge Tarayıcı -->
+        <article class="card card--wide reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/tarayici-1600.webp" srcset="assets/shots/tarayici-960.webp 960w, assets/shots/tarayici-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Belge Tarayıcı: tarama, belge ekleme, PDF kaydetme, yazdırma ve gönderme düğmeleri tek üst çubukta."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.7</p>
+            <h3>Belge Tarayıcı</h3>
+            <p>Tarayıcıdan belge alır, sayfaları listeler ve tek tuşla PDF, JPG ya da PNG olarak kaydeder. Görüntü iyileştirme seçenekleriyle soluk veya eğik taranmış sayfaları netleştirebilir, doğrudan yazdırabilir ya da Messenger'da birine gönderebilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Belge Merkezi'nden <em>Tara</em>'yı açın, tarayıcıyı seçin ve <em>Tara</em>'ya basın. <em>PDF olarak kaydet</em> veya <em>Gönder</em> ile devam edin.</p>
           </div>
-          <figure class="frame frame--flat"><img src="assets/shots/belge-sonuc-960.webp" srcset="assets/shots/belge-sonuc-960.webp 960w, assets/shots/belge-sonuc-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1600" height="978" loading="lazy" decoding="async" alt="PDF Boyut Düşür sonuç ekranı: orijinal ve sıkıştırılmış sayfa önizlemesi dolu; sağda önce ve sonra boyutu, tasarruf oranı ve KEP gönderimine hazır bilgisi."></figure>
         </article>
-        <article class="doc">
-          <div class="doc__text">
-            <h3>İlmühaber oluşturma</h3>
-            <p>Malik, kurum ve taşınmaz bilgilerini adım adım girin; belge sağda canlı olarak oluşur. Word veya PDF olarak indirebilir, yazdırabilirsiniz. “Örnek Doldur” ile deneme yapabilirsiniz.</p>
+
+        <!-- Sihirli Silgi -->
+        <article class="card card--wide reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/sihirli-silgi-1600.webp" srcset="assets/shots/sihirli-silgi-960.webp 960w, assets/shots/sihirli-silgi-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Görsel Stüdyo: Sihirli Silgi aracı, fırça seçenekleri ve görsel önizlemesi."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.8</p>
+            <h3>Sihirli Silgi Pro</h3>
+            <p>Bir fotoğrafta ya da taranmış görselde istemediğiniz bir yeri boyayıp silersiniz; uygulama o alanı çevresiyle uyumlu şekilde doldurur. Görsel Stüdyo'da arka plan kaldırma, netleştirme, büyütme ve renk düzeltme araçları da vardır.</p>
+            <p><b>Nasıl kullanılır:</b> Belge Merkezi'nde <em>Görsel İyileştir</em>'i açın, görseli yükleyin. Soldan <em>Sihirli Silgi</em>'yi seçip silmek istediğiniz alanı boyayın, <em>Boyanan alanı doldur</em>'a basın.</p>
           </div>
-          <figure class="frame frame--flat"><img src="assets/shots/belge-ilmuhaber-960.webp" srcset="assets/shots/belge-ilmuhaber-960.webp 960w, assets/shots/belge-ilmuhaber-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1600" height="977" loading="lazy" decoding="async" alt="İlmühaber Hazırlama ekranı: solda Malik Bilgileri adımı ve form alanları, sağda canlı belge önizlemesi. Formdaki ve belgedeki bilgiler uydurma deneme verisidir."></figure>
         </article>
-        <article class="doc">
-          <div class="doc__text">
-            <h3>Diğer araçlar</h3>
-            <p>Aynı pencerede tarama, metin tanıma (OCR), PDF düzenleme, damga, imza, filigran ve görsel iyileştirme de var.</p>
-            <ul class="tags" aria-label="Diğer Belge ve PDF Merkezi araçları">
-              <li>Tarama</li><li>Metin tanıma (OCR)</li><li>PDF düzenleme</li><li>Damga</li><li>İmza</li><li>Filigran</li><li>Görsel iyileştirme</li>
-            </ul>
-            <p class="step__note">Görsellerdeki belgeler uydurma deneme verisidir; ad, numara ve dosya adları kapatılmıştır. Bu uygulama TKGM’nin resmî uygulaması değildir, bir personelin gönüllü çalışmasıdır.</p>
+
+        <!-- İlmühaber -->
+        <article class="card card--wide reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/ilmuhaber-1600.webp" srcset="assets/shots/ilmuhaber-960.webp 960w, assets/shots/ilmuhaber-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="İlmühaber Hazırlama: solda malik bilgileri formu, sağda canlı belge önizlemesi."></figure></div>
+          <div class="card__body">
+            <p class="card__no">04.9</p>
+            <h3>İlmühaber Hazırlama</h3>
+            <p>Malik, kurum ve taşınmaz bilgilerini adım adım girersiniz; belge sağ tarafta canlı olarak oluşur. Word veya PDF olarak indirebilir, yazdırabilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> <em>İlmühaber Hazırla</em>'yı açın, alanları doldurun; denemek için <em>Örnek Doldur</em>'a basabilirsiniz. Sağdaki belgeyi kontrol edip <em>Word İndir</em> ya da <em>Yazdır</em>'ı seçin.</p>
+          </div>
+        </article>
+
+        <!-- TK-HazırCevap -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/hazircevap-1600.webp" srcset="assets/shots/hazircevap-960.webp 960w, assets/shots/hazircevap-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TK-HazırCevap: kategorilere ayrılmış hazır yanıt şablonları ve mesaj metni."></figure></div>
+          <div class="card__body">
+            <p class="card__no">05</p>
+            <h3>TK-HazırCevap</h3>
+            <p>Sık yazılan yanıtlar hazır şablonlar halinde durur: bilgilendirme, eksik evrak, hatalı evrak ve başvuru kapatma. Şablonu seçip boş alanları doldurur, metni kopyalayıp ilgili yere yapıştırırsınız.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>TK-HazırCevap</em>'ı açın, kategoriyi ve şablonu seçin. Alanları doldurup <em>Kopyala</em>'ya basın.</p>
+          </div>
+        </article>
+
+        <!-- Tapu Hesapları -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/tapu-hesaplari-1600.webp" srcset="assets/shots/tapu-hesaplari-960.webp 960w, assets/shots/tapu-hesaplari-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Tapu Hesapları: tapu harcı hesabı, satış bedeli ve emlak vergisi değeri alanları, sonuç paneli."></figure></div>
+          <div class="card__body">
+            <p class="card__no">06</p>
+            <h3>Tapu Hesapları</h3>
+            <p>Pay/payda (yüzde), hisse devri, miras payı ve tapu harcı hesaplarını yapar. 3/8 gibi kesirli girişleri anlar; sonucu tek tıkla kopyalarsınız.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Tapu Hesapları</em>'nı açın, üstteki sekmelerden hesap türünü seçin. Değerleri girip sonuçtaki kopyala düğmesini kullanın.</p>
+          </div>
+        </article>
+
+        <!-- Müzik -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/muzik-1600.webp" srcset="assets/shots/muzik-960.webp 960w, assets/shots/muzik-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Müzik Çalar: radyo istasyonları ve tür filtresi."></figure></div>
+          <div class="card__body">
+            <p class="card__no">07</p>
+            <h3>Müzik Çalar</h3>
+            <p>Çalışırken arka planda radyo dinler ya da kendi müzik listenizi çalarsınız. İstasyonları tür ve ülkeye göre filtreleyebilir, favorilerinizi işaretleyebilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Müzik Çalar</em>'ı açın, bir istasyon seçin. Üstteki sekmelerden YouTube ve yerel kitaplığa geçebilirsiniz.</p>
+          </div>
+        </article>
+
+        <!-- TK-Asistan -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/tk-asistan-1600.webp" srcset="assets/shots/tk-asistan-960.webp 960w, assets/shots/tk-asistan-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TK-Asistan: kendi Google anahtarınızla bağlanma ekranı."></figure></div>
+          <div class="card__body">
+            <p class="card__no">08</p>
+            <h3>TK-Asistan</h3>
+            <p>Google Gemini ile çalışan bir yardımcıdır. Kendi Google anahtarınızla çalışır; anahtar yalnızca sizin bilgisayarınızda saklanır. Soru sorabilir, hazır cevap, hesap ve belge işlerinde kısayol isteyebilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> <em>TK-Asistan</em>'ı açın, ekrandaki adımları izleyip anahtarınızı bir kez girin. Öneri kartlarından birine tıklayarak sohbeti başlatın.</p>
+          </div>
+        </article>
+
+        <!-- Mevzuat -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/mevzuat-1600.webp" srcset="assets/shots/mevzuat-960.webp 960w, assets/shots/mevzuat-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Mevzuat Bankası: kategorilere ayrılmış mevzuat listesi ve arama alanı."></figure></div>
+          <div class="card__body">
+            <p class="card__no">09</p>
+            <h3>Mevzuat Bankası</h3>
+            <p>Kanun, yönetmelik, genelge ve talimatları kategorilere ayrılmış olarak bir arada sunar. Adıyla arayabilir, yan panelde okuyabilir ya da PDF Merkezi'nde açabilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Mevzuat Bankası</em>'nı açın; arama kutusuna kelime yazın veya kategoriden seçin. Bir kayda tıklayıp okuyun.</p>
+          </div>
+        </article>
+
+        <!-- Profil -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/profil-1600.webp" srcset="assets/shots/profil-960.webp 960w, assets/shots/profil-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Profil ve Ayarlar: kimlik, iletişim, yazı boyutu ve sürüm bilgisi."></figure></div>
+          <div class="card__body">
+            <p class="card__no">10</p>
+            <h3>Profil &amp; Ayarlar</h3>
+            <p>Adınız, unvanınız, durum mesajınız ve iletişim bilgilerinizi düzenlersiniz. Arayüz yazı boyutunu (Küçük, Orta, Büyük) seçebilir, uygulama sürümünü ve güncellemeleri buradan denetleyebilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Sağ üstteki adınıza ya da sol menüdeki <em>Profil &amp; Ayarlar</em>'a tıklayın. Bilgilerinizi değiştirip kaydedin.</p>
+          </div>
+        </article>
+
+        <!-- Namaz -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/namaz-1600.webp" srcset="assets/shots/namaz-960.webp 960w, assets/shots/namaz-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Namaz Vakitleri: günün vakitleri ve sonraki vakte kalan süre."></figure></div>
+          <div class="card__body">
+            <p class="card__no">11</p>
+            <h3>Namaz Vakitleri</h3>
+            <p>İl ve ilçenize göre Diyanet vakitlerini ve sonraki vakte kalan süreyi gösterir. Zikirmatik, kaza defteri ve kerahat vakitleri de aynı ekrandadır.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Namaz Vakitleri</em>'ni açın, konumunuzu seçin. Alt bölümlerden zikirmatik veya kaza defterine geçin.</p>
+          </div>
+        </article>
+
+        <!-- Kur'an -->
+        <article class="card reveal">
+          <div class="card__media"><figure class="frame"><img src="assets/shots/kuran-1600.webp" srcset="assets/shots/kuran-960.webp 960w, assets/shots/kuran-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Kur'an-ı Kerim: Arapça metin ve Türkçe meal yan yana."></figure></div>
+          <div class="card__body">
+            <p class="card__no">12</p>
+            <h3>Kur'an-ı Kerim</h3>
+            <p>Arapça metin ile Türkçe meali yan yana okursunuz. Sesli dinleyebilir, ayetleri favorilerinize ekleyebilir, yazı boyutunu ayarlayabilirsiniz.</p>
+            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Kur'an-ı Kerim</em>'i açın, sureyi seçin. Okuma seçeneklerinden yazı boyutunu değiştirin.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- d) GÜVENLİK -->
-    <section class="section" id="guven" aria-labelledby="guven-title">
-      <div class="wrap narrow reveal">
-        <p class="eyebrow">03 / Güvenlik</p>
-        <h2 id="guven-title" class="h2">Güvenlik, <em>açık ve dürüst.</em></h2>
-      </div>
-      <div class="wrap trust">
-        <article class="trust__item reveal">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <h3>İçerikler şifrelenir</h3>
-          <p>Mesaj ve dosya içerikleri şifrelenerek gönderilir.</p>
-        </article>
-        <article class="trust__item reveal">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 7 9v6c0 5.5 3.8 10 9 12 5.2-2 9-6.5 9-12V9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m12 16 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Dosyanızı doğrulayın</h3>
-          <p>İndirdiğiniz dosyanın değişmediğini SHA256 özetiyle kontrol edebilirsiniz.</p>
-        </article>
-        <article class="trust__item reveal">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6 4 26h24z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 13v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1" fill="currentColor"/></svg>
-          <h3>Windows uyarısı normaldir</h3>
-          <p>Kurulum dosyası henüz dijital olarak imzalı değil. Bu yüzden Windows ilk açılışta “tanınmayan uygulama” diyebilir.</p>
-        </article>
-      </div>
-      <div class="wrap reveal">
-        <div class="verify glass">
-          <div class="verify__text">
-            <h3>Dosya özeti (SHA256)</h3>
-            <p>PowerShell’de bu komutu çalıştırın. Çıkan değer, alttaki Hızlı Kurulum özetiyle aynı olmalı.</p>
-          </div>
-          <div class="code"><code id="cmd">Get-FileHash .\TKGMNetChat-Kurulum.exe -Algorithm SHA256</code><button type="button" class="copy" data-copy="#cmd">Kopyala</button></div>
-          <div class="code"><code id="hash" class="hash">7b1bd66dec7c2b0883d3ada987355cf68ccc717812c6a28dd2f00db54bdfa730</code><button type="button" class="copy" data-copy="#hash">Kopyala</button></div>
-          <p class="verify__note">Tam kurulum dosyası (TKGMNetChat-Setup-1.0.10.exe) için:</p>
-          <div class="code"><code id="hash-full" class="hash">2a0bc16c2ffcdc0de3073f31c98842aae2cc3c68c8f15a567094b6f501c84fdd</code><button type="button" class="copy" data-copy="#hash-full">Kopyala</button></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- e) KURULUM -->
+    <!-- 03 KURULUM -->
     <section class="section section--tint" id="kurulum" aria-labelledby="kur-title">
-      <div class="wrap narrow reveal">
-        <p class="eyebrow">04 / Kurulum</p>
-        <h2 id="kur-title" class="h2">Üç adımda <em>hazır.</em></h2>
+      <div class="wrap head reveal">
+        <p class="eyebrow">Kurulum</p>
+        <h2 id="kur-title" class="h2">Hızlı Kurulum ile <em>üç adım.</em></h2>
+        <p class="lede">İndirdiğiniz dosya yaklaşık 1 MB'tır; uygulamanın kendisi kurulum sırasında internetten indirilir ve doğrulanır. Kurulum için yönetici izni gerekmez.</p>
+        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120" loading="lazy">
       </div>
       <ol class="wrap steps3">
-        <li class="reveal"><span class="steps3__no">1</span><h3>İndirin</h3><p>“Windows için indir” düğmesine basın. Küçük kurulum dosyası (TKGMNetChat-Kurulum) iner.</p></li>
-        <li class="reveal"><span class="steps3__no">2</span><h3>Çalıştırın</h3><p>Dosyaya çift tıklayın, kullanım koşullarını ve KVKK metnini onaylayın. Uygulama bu sırada indirilir ve kurulur.</p></li>
-        <li class="reveal"><span class="steps3__no">3</span><h3>Giriş yapın</h3><p>Uygulama açılınca sicil numaranız ve parolanızla girin.</p></li>
+        <li class="step3 reveal">
+          <span class="step3__no">1</span>
+          <figure class="frame"><img src="assets/shots/kurulum-1-1600.webp" srcset="assets/shots/kurulum-1-960.webp 960w, assets/shots/kurulum-1-1600.webp 1600w" sizes="(min-width: 961px) 32vw, 92vw" width="1960" height="1320" loading="lazy" decoding="async" alt="Kurulum sihirbazı birinci ekran: TKGMNetChat'e hoş geldiniz, kısayol ve güvenlik duvarı seçenekleri."></figure>
+          <h3>İndirin ve çalıştırın</h3>
+          <p><b>Hızlı Kurulum (~1 MB)</b> düğmesine basın, inen <strong>TKGMNetChat-Kurulum.exe</strong> dosyasına çift tıklayın. Sihirbaz sizi karşılar.</p>
+        </li>
+        <li class="step3 reveal">
+          <span class="step3__no">2</span>
+          <figure class="frame"><img src="assets/shots/kurulum-2-1600.webp" srcset="assets/shots/kurulum-2-960.webp 960w, assets/shots/kurulum-2-1600.webp 1600w" sizes="(min-width: 961px) 32vw, 92vw" width="1960" height="1320" loading="lazy" decoding="async" alt="Kurulum sihirbazı ikinci ekran: Kullanıcı Sözleşmesi ve KVKK Aydınlatma Metni onayı."></figure>
+          <h3>Onaylayıp kurun</h3>
+          <p>Kullanıcı Sözleşmesi ve KVKK metnini okuyup onay kutularını işaretleyin. <strong>Onayla ve Kur</strong>'a basın; uygulama indirilip kurulur, sonunda <strong>TKGMNetChat'i Başlat</strong> düğmesi çıkar.</p>
+        </li>
+        <li class="step3 reveal">
+          <span class="step3__no">3</span>
+          <figure class="frame"><img src="assets/shots/giris-1600.webp" srcset="assets/shots/giris-960.webp 960w, assets/shots/giris-1600.webp 1600w" sizes="(min-width: 961px) 32vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TKGMNetChat giriş ekranı: sicil numarası ve parola alanları."></figure>
+          <h3>Giriş yapın</h3>
+          <p>Uygulama açılınca <strong>sicil numaranız ve parolanızla</strong> girin. Hesabınız yoksa davet kodunuzla oluşturabilir, aynı ofis ağındaysanız misafir olarak da deneyebilirsiniz.</p>
+        </li>
       </ol>
-
-      <div class="wrap narrow faq reveal">
-        <h3 class="faq__title">Sık sorulanlar</h3>
-        <details>
-          <summary>1.0.10 sürümünde neler yeni?</summary>
+      <div class="wrap duo">
+        <article class="panel reveal">
+          <h3>Sistem gereksinimleri</h3>
           <ul>
-            <li>Misafir girişi ve yerel ağ mesajlaşması: aynı ofis ağındaki iş arkadaşlarınızla hesap açmadan yazışın; “Ağ Tanılama” ekranı ve daha güvenilir kişi bulma.</li>
-            <li>Sesli/görüntülü arama ve ekran paylaşma misafir girişinde de çalışıyor; kapatılan veya cevapsız kalan aramalar anında düzgün kapanıyor.</li>
-            <li>“Arkadaşından yardım iste” iki yönde çalışıyor; uzaktan kontrol, renkli kalem ve daha sade yardım ekranı.</li>
-            <li>Bağlantı kopunca kendiliğinden yeniden bağlanma; bağlantı yokken yazdıklarınız kaybolmuyor.</li>
-            <li>Yeni, 1 MB’tan küçük Hızlı Kurulum ve sihirbazsız, arka planda güncelleme; antivirüs engellerinde açık uyarı.</li>
-            <li>Sistem tepsisinde tek simge; pencereyi kapatınca uygulama arka planda çalışır, görev çubuğu simgesi yeni mesajda yanıp söner.</li>
+            <li><strong>İşletim sistemi:</strong> Windows 10 veya Windows 11, 64 bit</li>
+            <li><strong>Resmi Senet düzeltme için:</strong> Microsoft Word 2010 veya üzeri</li>
+            <li><strong>Kurulum:</strong> İnternet bağlantısı (uygulama kurulum sırasında indirilir), yaklaşık 1,5 GB boş disk alanı</li>
+            <li><strong>Yönetici izni:</strong> Gerekmez; uygulama sizin kullanıcı klasörünüze kurulur</li>
           </ul>
+        </article>
+        <article class="panel panel--gold reveal">
+          <img class="kosebent kosebent--br" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
+          <h3>Antivirüs veya Windows uyarısı çıkarsa</h3>
+          <p>Uygulama henüz dijital olarak imzalı değildir. Bu yüzden Windows ilk açılışta <strong>“Bilgisayarınızı koruduk”</strong> ya da antivirüs programınız bir uyarı gösterebilir.</p>
+          <p>Windows uyarısında <strong>Ek bilgi</strong> (bazı sürümlerde “Daha fazla bilgi”) bağlantısına, ardından <strong>Yine de çalıştır</strong> düğmesine basın. Antivirüs programınızın engellediği bir durumda uygulamanın kendisi size Türkçe bir açıklama gösterir; dosyanın doğru olduğundan emin değilseniz kurulumu iptal edip bize yazın.</p>
+          <p>Kurum bilgisayarına kurmadan önce bilgi işlem biriminize haber vermenizi öneririz.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SSS -->
+    <section class="section" id="sss" aria-labelledby="sss-title">
+      <div class="wrap faq">
+        <h3 id="sss-title">Sık sorulan sorular</h3>
+        <details>
+          <summary>TKGMNetChat nedir, resmî bir TKGM uygulaması mı?</summary>
+          <p>Tapu ve Kadastro çalışanlarının birbirine güvenle yazabileceği, belge ve PDF işlerini yürütebileceği Windows uygulamasıdır. TKGM'nin resmî uygulaması değildir; bir personelin gönüllü çalışmasıdır.</p>
+        </details>
+        <details>
+          <summary>İndirme dosyası neden bu kadar küçük (~1 MB)?</summary>
+          <p>Hızlı Kurulum bir web kurulumudur: yaklaşık 1 MB'lık küçük bir kurulum programı iner, uygulamanın kendisini kurulum sırasında internetten indirip doğrular ve kurar. Bu yüzden kurulum sırasında internet bağlantısı gerekir.</p>
         </details>
         <details>
           <summary>Windows “bilgisayarınız korundu” dedi. Ne yapmalıyım?</summary>
-          <p>Uyarıdaki <strong>Ek bilgi</strong> (bazı sürümlerde “Daha fazla bilgi”) bağlantısına, ardından <strong>Yine de çalıştır</strong> düğmesine basın. Uyarı, dosya henüz imzalı olmadığı için çıkar. Emin olmak için önce dosya özetini kontrol edin.</p>
+          <p>Uyarıdaki <strong>Ek bilgi</strong> (bazı sürümlerde “Daha fazla bilgi”) bağlantısına, ardından <strong>Yine de çalıştır</strong> düğmesine basın. Uyarı, dosyanın henüz dijital imzalı olmamasından çıkar.</p>
         </details>
         <details>
           <summary>Hangi bilgisayarlarda çalışır?</summary>
-          <p>Windows 10 ve Windows 11, 64 bit.</p>
+          <p>Windows 10 ve Windows 11, 64 bit. Resmi Senet belgelerini düzeltmek için bilgisayarınızda Microsoft Word 2010 veya üzeri yüklü olmalıdır.</p>
         </details>
         <details>
           <summary>Kurmak için yönetici izni gerekir mi?</summary>
-          <p>Hayır. Uygulama yalnızca sizin kullanıcı klasörünüze kurulur. “Yerel ağ mesajlaşması için güvenlik duvarı izni” seçiliyse Windows yalnız o adım için bir kez onay ister; vermezseniz kurulum yine tamamlanır, izni sonra uygulamadan verebilirsiniz. Kurum bilgisayarına kurmadan önce BT biriminize haber vermenizi öneririz.</p>
+          <p>Hayır. Uygulama yalnızca sizin kullanıcı klasörünüze kurulur. Yerel ağ mesajlaşması için güvenlik duvarı izni seçiliyse Windows yalnız o adım için bir kez onay ister; vermezseniz kurulum yine tamamlanır.</p>
         </details>
         <details>
           <summary>Hesabım yok. Nasıl girerim?</summary>
-          <p>Giriş ekranındaki <strong>Davet Kodum Var</strong> düğmesiyle, size verilen davet koduyla hesabınızı oluşturabilirsiniz.</p>
+          <p>Giriş ekranındaki <strong>Davet Kodum Var</strong> düğmesiyle, size verilen davet koduyla hesabınızı oluşturabilirsiniz. Aynı ofis ağındaysanız misafir girişini de deneyebilirsiniz.</p>
         </details>
         <details>
           <summary>Güncellemeler nasıl gelir?</summary>
-          <p>Uygulama yeni sürümü kendisi denetler ve arka planda indirir; mümkünse yalnızca değişen kısmı indirir. Güncelleme sihirbazsız kurulur, mesajlarınız ve ayarlarınız korunur. Profil &amp; Ayarlar’dan elle de denetleyebilirsiniz.</p>
+          <p>Uygulama yeni sürümü kendisi denetler ve arka planda indirir; güncelleme sihirbazsız kurulur, mesajlarınız ve ayarlarınız korunur. Profil &amp; Ayarlar'dan elle de denetleyebilirsiniz.</p>
         </details>
         <details>
-          <summary>İndirdiğim dosyanın doğru olduğunu nasıl anlarım?</summary>
-          <p>Güvenlik bölümündeki komutla dosyanın SHA256 özetini alın ve sayfadaki değerle karşılaştırın. Aynıysa dosya değişmemiştir. Kurulumun indirdiği uygulama paketini ise kurulum kendisi doğrular.</p>
+          <summary>Belgelerim bir yere yükleniyor mu?</summary>
+          <p>Belge &amp; PDF Merkezi'ndeki düzeltme, tarama, sıkıştırma ve ilmühaber işleri bilgisayarınızda yapılır; belgeleriniz bir sunucuya yüklenmez. Orijinal dosyanıza dokunulmaz.</p>
         </details>
         <details>
-          <summary>İndirdiğim dosya neden bu kadar küçük?</summary>
-          <p>Bu bir web kurulumudur: yaklaşık 1 MB’lık dosya, uygulamanın kendisini kurulum sırasında indirir. Bu yüzden kurulum sırasında İnternet bağlantısı gerekir; indirmeyi ekrandaki ilerleme göstergesinden izleyebilirsiniz.</p>
+          <summary>Yeni sürümde neler değişti?</summary>
+          <p>Sayfanın yukarısındaki sürüm etiketi her zaman en son sürümü gösterir. Ayrıntılı değişiklik listesi <a href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases" rel="noopener">sürüm notlarında</a> yer alır.</p>
         </details>
       </div>
 
       <div class="wrap final reveal">
-        <h2 class="final__title">Hazırsanız, <em>başlayalım.</em></h2>
+        <h2 class="final__title">Kurmaya hazırsanız, <em>buradan başlayın.</em></h2>
         <div class="cta">
-          <a class="btn btn--lg" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest">
+          <a class="btn btn--lg" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe">
             <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Windows için indir
+            Hızlı Kurulum (~1 MB)
           </a>
-          <p class="cta__meta"><span data-version>v1.0.10</span> · Hızlı Kurulum (~<span data-size>1 MB</span>) · Windows 10 ve 11, 64 bit</p>
-          <p class="cta__meta">Uygulama kurulum sırasında İnternet’ten indirilir. İnternetsiz kurmak için: <a data-full href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/download/v1.0.10/TKGMNetChat-Setup-1.0.10.exe">Tam kurulum dosyası (<span data-full-size>293 MB</span>)</a></p>
+          <p class="cta__meta"><span data-version>v1.0.11</span> · Windows 10 ve 11, 64 bit</p>
         </div>
-        <div class="support glass">
-          <h3>Destek ve iletişim</h3>
-          <p class="support__who">Korgan TM · Eren Kadir KILINÇ</p>
-          <ul class="support__list">
-            <li><span>Telefon</span><a href="tel:+904522801051">0452 280 10 51</a></li>
-            <li><span>E-posta</span><a href="mailto:tk47973@tkgm.gov.tr">tk47973@tkgm.gov.tr</a></li>
-          </ul>
+        <div class="contact">
+          <img class="kosebent kosebent--tl" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
+          <h3>İletişim</h3>
+          <p>Soru, öneri ve geri bildirimleriniz için yazabilirsiniz.</p>
+          <a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a>
         </div>
       </div>
     </section>
@@ -720,11 +449,12 @@ h1, h2, h3, p { margin: 0; }
   <footer class="foot">
     <div class="wrap foot__in">
       <span class="wordmark"><b>TKGM</b>NetChat</span>
-      <p>Tasarım ve geliştirme: Eren Kadir Kılınç</p>
+      <p>TKGM'nin resmî uygulaması değildir; bir personelin gönüllü çalışmasıdır.</p>
       <nav aria-label="Alt bağlantılar">
-        <a href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases">Tüm sürümler</a>
-        <a href="#guven">Güvenlik</a>
+        <a href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases" rel="noopener">Tüm sürümler</a>
+        <a href="#moduller">Modüller</a>
         <a href="#kurulum">Kurulum</a>
+        <a href="#sss">Sık sorulanlar</a>
       </nav>
     </div>
   </footer>
