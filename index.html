@@ -1,464 +1,746 @@
 <!doctype html>
 <html lang="tr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TKGMNetChat — Tapu ve Kadastro çalışanları için güvenli iletişim ve belge platformu</title>
-  <meta name="description" content="TKGMNetChat, Tapu ve Kadastro çalışanlarının birbirine güvenle yazabileceği, belgelerini düzenleyebileceği ve günlük iş araçlarına tek pencereden ulaşabileceği Windows uygulamasıdır.">
-  <meta name="theme-color" content="#fbf8f1">
-  <link rel="canonical" href="https://tkgmnetchat.github.io/">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="TKGMNetChat">
-  <meta property="og:description" content="Tapu ve Kadastro çalışanları için güvenli kurum içi iletişim ve belge platformu.">
-  <meta property="og:image" content="https://tkgmnetchat.github.io/assets/shots/ana-sayfa-1600.webp">
-  <link rel="stylesheet" href="assets/site.css">
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <a class="skip" href="#icerik">İçeriğe geç</a>
-
-  <header class="nav" id="nav">
-    <div class="nav__in">
-      <a class="nav__brand" href="#ust" aria-label="TKGMNetChat, sayfanın başı">
-        <img src="assets/logo-tk.png" alt="" width="30" height="30">
-        <span><b>TKGM</b>NetChat</span>
-      </a>
-      <nav class="nav__links" aria-label="Sayfa bölümleri">
-        <a href="#nedir">Nedir?</a>
-        <a href="#moduller">Modüller</a>
-        <a href="#kurulum">Kurulum</a>
-        <a href="#sss">Sık sorulanlar</a>
-      </nav>
-      <a class="btn btn--sm nav__cta" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe">Hızlı Kurulum</a>
-    </div>
-  </header>
-
-  <main id="icerik">
-    <!-- HERO: önce uygulamanın ne olduğu -->
-    <section class="hero" id="ust" aria-labelledby="hero-title">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TKGMNetChat · Tapu işleri tek pencerede</title>
+    <meta
+      name="description"
+      content="Tapu ve Kadastro çalışanları için mesajlaşma, senet düzenleme, hisse hesabı ve belge araçları. Bir personelin gönüllü çalışmasıdır."
+    />
+    <link rel="icon" href="assets/favicon-32.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#uygulama">İçeriğe geç</a>
+    <header>
       <div class="wrap">
-        <img class="hero__mark" src="assets/logo-tk.png" alt="" width="64" height="64">
-        <p class="hero__tag">Tapu ve Kadastro çalışanları için</p>
-        <h1 id="hero-title" class="hero__title"><span>Güvenli kurum içi</span> <span><em>iletişim ve</em></span> <span><em>belge platformu.</em></span></h1>
-        <p class="hero__sub">TKGMNetChat; ofis arkadaşlarınızla güvenle yazışmanız, belge ve PDF işlerinizi yürütmeniz ve gün içinde sık kullandığınız araçlara tek pencereden ulaşmanız için hazırlanmış bir Windows uygulamasıdır.</p>
-        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120">
-        <div class="cta">
-          <a class="btn btn--lg" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe">
-            <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Hızlı Kurulum (~1 MB)
-          </a>
-          <p class="cta__meta"><span data-version>v1.0.11</span> · Windows 10 ve 11, 64 bit · Uygulama kurulum sırasında indirilir</p>
-        </div>
+        <a class="logo" href="#uygulama"><img src="assets/logo-tk.png" alt="" /><b>TKGM</b>NetChat</a>
+        <nav id="menu" aria-label="Ana menü">
+          <a href="#uygulama">Uygulama</a><a href="#araclar">Araçlar</a><a href="#yenilikler">Yenilikler</a
+          ><a href="#guvenlik">Güvenlik</a><a href="#kurulum">Kurulum</a><a href="#sss">SSS</a>
+        </nav>
+        <a
+          class="cta"
+          data-download
+          href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe"
+          >Hızlı Kurulum</a
+        >
+        <button class="menu" aria-controls="menu" aria-expanded="false">Menü</button>
       </div>
-      <div class="wrap hero__stage">
-        <figure class="frame frame--hero">
-          <img src="assets/shots/ana-sayfa-1600.webp"
-               srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w"
-               sizes="(min-width: 1240px) 1180px, 92vw" width="1920" height="1080" fetchpriority="high"
-               alt="TKGMNetChat ana sayfası: solda modül menüsü, ortada kısayollar, duyurular ve günün özeti.">
-        </figure>
-      </div>
-    </section>
-
-    <!-- 01 NEDİR: sade anlatım -->
-    <section class="section section--tint" id="nedir" aria-labelledby="nedir-title">
-      <div class="wrap head reveal">
-        <p class="eyebrow">Ne işe yarar?</p>
-        <h2 id="nedir-title" class="h2">Bir ofisin günlük işi, <em>tek uygulamada.</em></h2>
-        <p class="lede">Sabah girer, kimin çevrimiçi olduğunu görür, bir arkadaşınıza yazarsınız. Bir Resmi Senet belgesini düzeltir, ilmühaber hazırlar ya da tapu harcını hesaplarsınız. Hepsi aynı pencerede durur; ayrı ayrı program aramak zorunda kalmazsınız.</p>
-        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120" loading="lazy">
-      </div>
-      <div class="wrap values">
-        <article class="value reveal">
-          <img class="kosebent kosebent--tr" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
-          <h3>İletişim güvende</h3>
-          <p>Birebir ve grup yazışmaları, dosya paylaşımı, sesli not, sesli ve görüntülü arama, ekran paylaşımı ve uzaktan yardım. Mesaj ve dosya içerikleri şifrelenerek gider.</p>
-        </article>
-        <article class="value reveal">
-          <img class="kosebent kosebent--tr" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
-          <h3>Belgeler bilgisayarınızda kalır</h3>
-          <p>Belge &amp; PDF Merkezi'ndeki düzeltme, tarama, sıkıştırma ve ilmühaber işleri bilgisayarınızda yapılır; belgeleriniz bir sunucuya yüklenmez. Orijinal dosyanıza dokunulmaz.</p>
-        </article>
-        <article class="value reveal">
-          <img class="kosebent kosebent--tr" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
-          <h3>Günlük işler elden geldiğince hızlı</h3>
-          <p>Hazır cevap şablonları, tapu hesapları, mevzuat bankası, TK-Asistan, namaz vakitleri ve Kur'an-ı Kerim aynı menüde; sık kullandığınız ekranlara tek tıkla ulaşırsınız.</p>
-        </article>
-      </div>
-      <p class="wrap note">Uygulama bir personelin gönüllü çalışmasıdır; TKGM'nin resmî uygulaması değildir.</p>
-    </section>
-
-    <!-- 02 MODÜLLER VE ARAÇLAR -->
-    <section class="section" id="moduller" aria-labelledby="mod-title">
-      <div class="wrap head reveal">
-        <p class="eyebrow">Modüller ve araçlar</p>
-        <h2 id="mod-title" class="h2">Her ekranın <em>ne işe yaradığı.</em></h2>
-        <p class="lede">Aşağıdaki görüntüler uygulamanın gerçek ekranlarıdır; kişiler, mesajlar ve belgeler deneme amaçlı uydurma verilerle gösterilmiştir.</p>
-        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120" loading="lazy">
-      </div>
-
-      <div class="wrap cards">
-        <!-- Ana Sayfa -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/ana-sayfa-1600.webp" srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Ana Sayfa: kısayollar, duyurular ve çevrimiçi çalışma arkadaşları."></figure></div>
-          <div class="card__body">
-            <p class="card__no">01</p>
-            <h3>Ana Sayfa</h3>
-            <p>Uygulamayı açtığınızda günün özeti sizi karşılar: duyurular, sık kullanılan kısayollar ve çevrimiçi çalışma arkadaşları. Arama kutusundan uygulama içindeki kişi ve araçları bulabilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Ana Sayfa</em>'yı seçin. Bir kısayola tıklayarak ilgili modüle geçin; üstteki arama kutusuna yazmaya başlayın.</p>
+    </header>
+    <main>
+      <section class="hero" id="uygulama" tabindex="-1">
+        <div class="wrap">
+          <p class="mark">Tapu ve Kadastro çalışanları için</p>
+          <h1>Tapu işleri tek pencerede.</h1>
+          <p class="lead">Saatlerinizi alan senet düzeltmesinden hisse hesabına, sisteme sığmayan PDF'lerden uzaktan yardıma kadar; müdürlükteki günlük işlerinizi kolaylaştıran, ücretsiz ve kurum içinde çalışan masaüstü uygulaması.</p>
+          <div class="actions">
+            <a
+              class="cta"
+              data-download
+              href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe"
+              >Hızlı Kurulum (~1 MB)</a
+            ><a href="#araclar">Araçları keşfet ↓</a>
           </div>
-        </article>
+          <p class="meta"><span data-version>Son sürüm</span> · Windows 10/11 · 64 bit</p>
+        </div>
+        <button class="frame" aria-label="Mesajlaşma ekranını büyüt" data-shot="messenger">
+          <img
+            src="assets/shots/messenger-1600.webp"
+            srcset="assets/shots/messenger-960.webp 960w, assets/shots/messenger-1600.webp 1600w"
+            sizes="90vw"
+            width="1600"
+            height="901"
+            fetchpriority="high"
+            alt="Çınarlı grubunda parsel kontrol cetvelinin paylaşıldığı yazışma"
+          />
+          <i></i><i></i><i></i><i></i>
+        </button>
+      </section>
 
-        <!-- Messenger (wide) -->
-        <article class="card card--wide reveal" id="card-messenger">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/messenger-1600.webp" srcset="assets/shots/messenger-960.webp 960w, assets/shots/messenger-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Messenger: birebir sohbet, paylaşılan PDF dosyası ve mesaj yazma alanı."></figure></div>
-          <div class="card__body">
-            <p class="card__no">02</p>
-            <h3>Messenger</h3>
-            <p>Ofis arkadaşlarınızla birebir veya grup halinde yazışırsınız. Sohbete dosya (PDF, belge, görsel) ekleyebilir, mikrofonu basılı tutup sesli not gönderebilir, sesli ve görüntülü arayabilirsiniz. Ekranınızı paylaşabilir ya da bir arkadaşınızdan uzaktan yardım isteyebilirsiniz; izin verdiğinizde karşı taraf ekranınızdaki bir sorunu sizin adınıza düzeltebilir.</p>
-            <ul class="tags" aria-label="Messenger özellikleri">
-              <li>Sohbet</li><li>Dosya</li><li>Sesli not</li><li>Arama</li><li>Uzaktan yardım</li>
+      <section class="wrap block" id="neden">
+        <h2 class="center">Neden TKGMNetChat?</h2>
+        <div class="three values">
+          <article>
+            <h3>Günlük işlerde zaman kazanın</h3>
+            <p>TAKBİS'ten dağınık gelen bir senedi düzeltmek, bir hisse devrini elle hesaplamak, büyük bir PDF'i EBYS'ye sığdırmak… Her gün tekrarlanan ve en çok vakit çalan bu işleri TKGMNetChat ile aynı pencereden yapabilirsiniz.</p>
+          </article>
+          <article>
+            <h3>Hesap ve düzeltmeleri kontrol edin</h3>
+            <p>Uygulama senetteki yazım ve noktalama hatalarını kurallara göre düzeltir, pay ve metrekare hesaplarını yapar. Düzeltmeleri listeden kontrol edersiniz; son sözü her zaman siz söylersiniz.</p>
+          </article>
+          <article>
+            <h3>Kurum içinde, güvenle</h3>
+            <p>Yazışmalarınız uçtan uca şifrelenir. İnternet olmasa bile aynı ağdaki iş arkadaşlarınızla yazışır, dosya paylaşır, görüntülü görüşürsünüz.</p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap" id="araclar">
+        <h2 class="center">Öne çıkan araçlar</h2>
+        <article class="feature" id="ornek-resmi-senet">
+          <div>
+            <h3>Dağınık senedi tek adımda düzenleyin.</h3>
+            <p>TAKBİS'ten çıkan resmî senet, tescil istem belgesi ve TSM Onamı çoğu zaman bozuk boşluklarla, kaymış tablolarla ve eksik kalıp metinlerle gelir. Bunları satır satır düzeltmek her gün dakikalarınızı, yoğun günlerde saatlerinizi alır. TKGMNetChat belgeyi belge türüne göre düzenler.</p>
+            <ul>
+              <li>Belgeye uygun kanuni ve kalıp metinler kurallara göre eklenir.</li>
+              <li>Yazım, noktalama ve boşluk hataları giderilir; kenarlar ve imza alanları kurallara göre yerleşir.</li>
+              <li>DASK, tanık ve belediye yazısı bilgilerini ya da vekâletname satırını ekleyin. Eklenen kısım sarıyla işaretlenir ve ekran oraya kayar.</li>
+              <li>"Word'de aç" dediğinizde düzeltilmiş belge, orijinalin yanına "-OTODÜZELTME" etiketiyle kaydedilir.</li>
             </ul>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Messenger</em>'a geçin, kişiyi seçin ve alttaki yazma alanına yazın. Dosya için ataç düğmesini, sesli not için mikrofonu, arama için üstteki telefon/kamera düğmelerini kullanın.</p>
+            <button class="detail" data-shot="resmi-senet-duzenle">
+              <img
+                loading="lazy"
+                src="assets/shots/resmi-senet-duzenle-detay.webp"
+                alt="Düzenle ekranında yevmiye ve tarih"
+              /><span>Düzeltmeleri sağdaki listeden inceleyin, isterseniz grup hâlinde geri alın.</span>
+            </button>
           </div>
+          <button class="view" data-shot="resmi-senet">
+            <img
+              loading="lazy"
+              width="1600"
+              height="901"
+              alt="Satış senedini düzeltmelerin listesiyle karşılaştırın."
+              src="assets/shots/resmi-senet-960.webp"
+              srcset="assets/shots/resmi-senet-960.webp 960w, assets/shots/resmi-senet-1600.webp 1600w"
+              sizes="(max-width: 850px) 92vw, 57vw"
+            /><span>Ekranı büyüt</span>
+          </button>
         </article>
-
-        <!-- Ağ Haritası -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/ag-haritasi-1600.webp" srcset="assets/shots/ag-haritasi-960.webp 960w, assets/shots/ag-haritasi-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Ağ Haritası: Türkiye geneli çevrimiçi kullanıcı listesi."></figure></div>
-          <div class="card__body">
-            <p class="card__no">03</p>
-            <h3>Ağ Haritası</h3>
-            <p>Kimin çevrimiçi olduğunu canlı bir listede görürsünüz. Aynı ofis ağındaki arkadaşlarınızı bulur, birine tıklayıp mesaj gönderebilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Ağ Haritası</em>'nı açın; listeden bir kişiyi seçip mesaj gönderin. Bağlantı sorunu varsa Ağ Tanılama ekranından durumu kontrol edebilirsiniz.</p>
+        <article class="feature" id="ornek-tapu-hesaplari">
+          <div>
+            <h3>Hisse hesabında kâğıt kalem devri bitti.</h3>
+            <p>Hisse devrinde paydayı bulmak, metrekareyi paya çevirmek, satıcıda kalanı hesaplamak elle yapıldığında hem uzun sürer hem hataya açıktır. Taşınmazın yüzölçümünü ve satıcının hissesini girin. Satıcının ifadesine göre devredilecek miktarı belirtin. Tapu Hesapları gerisini hesaplar ve TAKBİS'e girilecek m² payını hazır verir.</p>
+            <ul>
+              <li>Hisse Devri: tek alıcıya devirde pay, metrekare ve kalan hisse anında.</li>
+              <li>Çoklu Devir: bir satıcının hissesini birden çok alıcıya ve birden çok taşınmaza tek işlemde dağıtın. Örneğin iki taşınmazda Ali'ye 100 m², Veli'ye 150 m² verildiğinde satıcıda kalan payı görün.</li>
+              <li>Miras Hesabı: mirasçılar birbirine bağlı bir miras ağacında görünür; kimin, kimin üzerinden, hangi payı aldığını bir bakışta izlersiniz.</li>
+              <li>Kaydettiğiniz hesapları Son Hesaplamalar'dan yeniden açın.</li>
+            </ul>
+            <button class="detail" data-shot="coklu-devir">
+              <img
+                loading="lazy"
+                src="assets/shots/coklu-devir-detay.webp"
+                alt="Çoklu Devir sonuç tablosu"
+              /><span>TAKBİS'e girilecek pay sarı sütunda, tek tıkla kopyalanır.</span>
+            </button>
           </div>
+          <button class="view" data-shot="tapu-hesaplari">
+            <img
+              loading="lazy"
+              width="1600"
+              height="901"
+              alt="Devredilen alanı girip satıcının kalan payını hesaplayın."
+              src="assets/shots/tapu-hesaplari-960.webp"
+              srcset="assets/shots/tapu-hesaplari-960.webp 960w, assets/shots/tapu-hesaplari-1600.webp 1600w"
+              sizes="(max-width: 850px) 92vw, 57vw"
+            /><span>Ekranı büyüt</span>
+          </button>
         </article>
-
-        <!-- Belge & PDF Merkezi (wide giriş) -->
-        <article class="card card--wide reveal" id="belge-merkezi">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/belge-merkez-1600.webp" srcset="assets/shots/belge-merkez-960.webp 960w, assets/shots/belge-merkez-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Belge ve PDF Merkezi başlangıç ekranı: PDF Aç, PDF Oluştur, Tara, Resmi Senet Düzenle, İlmühaber Hazırla ve PDF Boyut Düşür."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04</p>
-            <h3>Belge &amp; PDF Merkezi</h3>
-            <p>Belgenin bütün yolculuğu tek yerde toplanır: PDF açar, oluşturur, tarar, düzenler ve paylaşırsınız. Araçların hepsi aynı başlangıç ekranından açılır; işlemler bilgisayarınızda yapılır.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Belge &amp; PDF Merkezi</em>'ni seçin, açmak istediğiniz aracın düğmesine basın. Dosyayı ekrana sürükleyip bırakmanız da yeterlidir.</p>
+        <article class="feature" id="ornek-ilmuhaber">
+          <div>
+            <h3>İlmühaber, aynı bilgileri tekrar tekrar yazmadan.</h3>
+            <p>Her ilmühaberde kimlik ve taşınmaz bilgilerini yeniden yazmak, baba adını ve "oğlu/kızı" eklerini tek tek kontrol etmek zaman kaybıdır. İlmühaber aracı bilgileri bir kez girmenizi ister; yazım kurallarını kendisi uygular ve yazdıracağınız A4 sayfayı önizlemede gösterir.</p>
+            <ul>
+              <li>Baba adı ve cinsiyete göre ekler kurala uygun yazılır.</li>
+              <li>Yazdırmadan önce A4 sayfa düzenini kontrol edersiniz.</li>
+              <li>Hazırladığınızı PDF ya da Word olarak alırsınız.</li>
+            </ul>
           </div>
+          <button class="view" data-shot="ilmuhaber">
+            <img
+              loading="lazy"
+              width="1600"
+              height="901"
+              alt="İlmühaber formu ve A4 önizlemesi"
+              src="assets/shots/ilmuhaber-960.webp"
+              srcset="assets/shots/ilmuhaber-960.webp 960w, assets/shots/ilmuhaber-1600.webp 1600w"
+              sizes="(max-width: 850px) 92vw, 57vw"
+            /><span>Ekranı büyüt</span>
+          </button>
         </article>
-
-        <!-- Resmi Senet -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/resmi-senet-1600.webp" srcset="assets/shots/resmi-senet-960.webp 960w, assets/shots/resmi-senet-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Resmi Senet Düzenle: düzeltilmiş belgenin canlı önizlemesi, değişiklik listesi ve sağ panel."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.1</p>
-            <h3>Resmi Senet / Tescil İstem düzeltme</h3>
-            <p>TAKBİS'ten aldığınız Resmi Senet, Tescil İstem Belgesi veya TSM Onamı'nı seçersiniz; yazım, boşluk ve sayfa düzeni düzeltmeleri yapılır. Değişen yerler renkle gösterilir, istemediğinizi geri alırsınız; hukuki bölümlere dokunulmaz.</p>
-            <p><b>Nasıl kullanılır:</b> <em>Resmi Senet Düzenle</em>'yi açın, belgeyi seçin. Önizlemeyi <em>Görüntüle</em> ile izleyin; Word veya PDF olarak kaydedin. Resmi Senet için bilgisayarınızda Microsoft Word 2010 veya üzeri yüklü olmalıdır.</p>
+        <article class="feature" id="ornek-tarayici">
+          <div>
+            <h3>EBYS'ye sığmayan PDF'leri küçültün.</h3>
+            <p>EBYS'den gelen bir yazıya cevap verirken büyük taramalar ek boyutu sınırını aşabilir. PDF Boyut Düşür, dosyayı küçültür, öncesini ve sonrasını yan yana gösterir. Belge Tarayıcı ise besleyicideki evrakı tek seferde, cihaz destekliyorsa arkalı önlü tarar.</p>
+            <ul>
+              <li>PDF Boyut Düşür: dosya boyutunu azaltın, sonucu önizlemede kontrol edin.</li>
+              <li>Belge Tarayıcı: besleyicideki tüm sayfalar tek basışta; eğik sayfaları düzeltebilir, boş arka yüzleri atlayabilirsiniz.</li>
+              <li>Metin Tanıma (OCR): taranmış belgedeki yazıyı, Türkçe karakterleriyle kopyalanabilir metne çevirir.</li>
+              <li>Sihirli Silgi Pro: sayfadaki leke, gölge ve istenmeyen izleri temizler.</li>
+            </ul>
+            <button class="detail" data-shot="tarayici">
+              <img
+                loading="lazy"
+                src="assets/shots/tarayici-detay.webp"
+                alt="Görüntü iyileştirme seçenekleri"
+              /><span>Belgenin türünü seçin; ayarlar kendiliğinden yapılır.</span>
+            </button>
           </div>
+          <button class="view" data-shot="tarayici">
+            <img
+              loading="lazy"
+              width="1600"
+              height="716"
+              alt="Taranan sayfaları sıraya koyup görüntüyü iyileştirin."
+              src="assets/shots/tarayici-960.webp"
+              srcset="assets/shots/tarayici-960.webp 960w, assets/shots/tarayici-1600.webp 1600w"
+              sizes="(max-width: 850px) 92vw, 57vw"
+            /><span>Ekranı büyüt</span>
+          </button>
         </article>
-
-        <!-- Resmi Senet Düzenle -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/resmi-senet-duzenle-1600.webp" srcset="assets/shots/resmi-senet-duzenle-960.webp 960w, assets/shots/resmi-senet-duzenle-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Resmi Senet Düzenle: düzenlenebilir sayfa, üstte yazı biçimi araç çubuğu."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.2</p>
-            <h3>Düzenle</h3>
-            <p>Belgenin üzerinde doğrudan yazı yazabilir, bir paragrafı düzeltebilir ya da tablo sütun genişliğini fareyle sürükleyerek değiştirebilirsiniz. Yaptığınız her değişiklik geri alınabilir; uygulanmadan önce dokunulmuş sonucu görmezsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Belgeyi açtıktan sonra üstteki <em>Düzenle</em> düğmesine basın. Yazıya tıklayıp düzenleyin; değişiklikleri <em>Uygula</em> ile belgeye aktarın.</p>
+        <article class="feature" id="ornek-messenger">
+          <div>
+            <h3>Ekranı anlatmayın, gösterin.</h3>
+            <p>Bir işlemde takıldığınızda telefonda tarif etmeye çalışmak yerine "Arkadaşından yardım iste"ye basın. Arkadaşınız ekranınızı görür; izin verirseniz işlemi sizin bilgisayarınızda sizinle birlikte yapar. İsterseniz mikrofonunuzu veya kameranızı açarak görüşebilirsiniz.</p>
+            <ul>
+              <li>Uçtan uca şifreli birebir ve grup yazışmaları; dosya, PDF ve senet paylaşımı.</li>
+              <li>Sesli ve görüntülü arama, ekran paylaşma.</li>
+              <li>Kurum ağının farklı bölümlerinde de görüşebilirsiniz. Sorun yaşarsanız Bağlantı testi ile olası nedenleri inceleyin.</li>
+            </ul>
+            <button class="detail" data-shot="messenger">
+              <img
+                loading="lazy"
+                src="assets/shots/messenger-detay.webp"
+                alt="Sohbette paylaşılan PDF"
+              /><span>Sohbette paylaşılan belgeyi indirip açın.</span>
+            </button>
           </div>
+          <button class="view" data-shot="messenger">
+            <img
+              loading="lazy"
+              width="1600"
+              height="901"
+              alt="Parsel cetvelini ekip sohbetinde paylaşın."
+              src="assets/shots/messenger-960.webp"
+              srcset="assets/shots/messenger-960.webp 960w, assets/shots/messenger-1600.webp 1600w"
+              sizes="(max-width: 850px) 92vw, 57vw"
+            /><span>Ekranı büyüt</span>
+          </button>
         </article>
-
-        <!-- Resmi Senet Yazdır -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/resmi-senet-yazdir-1600.webp" srcset="assets/shots/resmi-senet-yazdir-960.webp 960w, assets/shots/resmi-senet-yazdir-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Yazdır ekranı: sayfa önizlemesi, yazıcı seçimi ve kopya sayısı."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.3</p>
-            <h3>Yazdır</h3>
-            <p>Belgeyi gözünüzdeki gibi önizleyip doğrudan seçtiğiniz yazıcıya gönderirsiniz. Yazıcı, kopya sayısı ve sayfa aralığı aynı ekranda seçilir; son seçilen yazıcı hatırlanır.</p>
-            <p><b>Nasıl kullanılır:</b> Belge açıkken üstteki <em>Yazdır</em> düğmesine basın. Yazıcıyı seçin ve yazdırın; “Microsoft Print to PDF” seçerseniz belge doğrudan dosyaya kaydedilir.</p>
+        <article class="feature" id="ornek-resmi-senet-yazdir">
+          <div>
+            <h3>Arkalı önlü yazdırın, kâğıttan tasarruf edin.</h3>
+            <p>Yazıcınız destekliyorsa sayfaları uzun ya da kısa kenarından çevirerek iki yüze basar. Desteklemiyorsa uygulama önce tek sayfaları basar, "kâğıtları çevirip yeniden yerleştirin" der ve arka yüzleri tamamlar. Son seçiminizi her yazıcı için hatırlar.</p>
+            <ul>
+              <li>Basılacak sayfaları belirleyin</li>
+              <li>Çevirme yönü için uzun veya kısa kenarı seçin</li>
+              <li>Elle baskıda kâğıtları ekrandaki yönergeye göre çevirin</li>
+            </ul>
+            <button class="detail" data-shot="resmi-senet-yazdir">
+              <img
+                loading="lazy"
+                src="assets/shots/resmi-senet-yazdir-detay.webp"
+                alt="Çift yüz baskı menüsü"
+              /><span>Yakın plan · Çift yüz baskı menüsü</span>
+            </button>
           </div>
+          <button class="view" data-shot="resmi-senet-yazdir">
+            <img
+              loading="lazy"
+              width="1600"
+              height="901"
+              alt="Üç sayfalık senedi önizleyip çift yüz seçeneğini belirleyin."
+              src="assets/shots/resmi-senet-yazdir-960.webp"
+              srcset="
+                assets/shots/resmi-senet-yazdir-960.webp   960w,
+                assets/shots/resmi-senet-yazdir-1600.webp 1600w
+              "
+              sizes="(max-width: 850px) 92vw, 57vw"
+            /><span>Ekranı büyüt</span>
+          </button>
         </article>
-
-        <!-- PDF düzenleyici -->
-        <article class="card card--wide reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/pdf-duzenle-1600.webp" srcset="assets/shots/pdf-duzenle-960.webp 960w, assets/shots/pdf-duzenle-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="PDF düzenleyici: açık bir PDF, sayfa küçük resimleri ve sağda araç sekmeleri."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.4</p>
-            <h3>PDF düzenleyici ve sekmeleri</h3>
-            <p>Herhangi bir PDF'i açıp metnini düzenleyebilir, sayfalarını sıralayabilir, döndürebilir, silebilir veya yeni sayfa ekleyebilirsiniz. Sağdaki sekmelerden imza, damga ve filigran ekleyebilir, dosyaları birleştirebilir ya da ayırabilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Belge Merkezi'nden <em>PDF Aç</em> ile dosyayı seçin. Sağ paneldeki sekmelerden yapmak istediğiniz işlemi seçin; bitince <em>Kaydet</em>'e basın.</p>
-          </div>
-        </article>
-
-        <!-- OCR -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/ocr-1600.webp" srcset="assets/shots/ocr-960.webp 960w, assets/shots/ocr-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="OCR sekmesi: taranmış belgedeki yazıyı tanıma ekranı."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.5</p>
-            <h3>OCR (metin tanıma)</h3>
-            <p>Taranmış bir belgenin içindeki yazıyı tanır ve belgeyi aranabilir, kopyalanabilir hale getirir. Türkçe ve İngilizce metinleri tanır.</p>
-            <p><b>Nasıl kullanılır:</b> Belgeyi açın, sağ paneldeki <em>OCR</em> sekmesine geçin ve tanımayı başlatın. İşlem bitince sayfadaki yazıyı arayabilir veya seçip kopyalayabilirsiniz.</p>
-          </div>
-        </article>
-
-        <!-- PDF Boyut Düşür -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/boyut-dusur-1600.webp" srcset="assets/shots/boyut-dusur-960.webp 960w, assets/shots/boyut-dusur-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="PDF Boyut Düşür: sıkıştırma profilleri, önce ve sonra önizlemesi, KEP uygunluk bilgisi."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.6</p>
-            <h3>PDF Boyut Düşür</h3>
-            <p>Büyük PDF'leri e-posta veya KEP gönderimi için küçültür. İşlem öncesi ve sonrası yan yana gösterilir; PTT KEP'in 100 MB sınırı gözetilir. Orijinal dosyanıza dokunulmaz.</p>
-            <p><b>Nasıl kullanılır:</b> <em>PDF Boyut Düşür</em>'ü açın, PDF'i seçin ve uygun profili işaretleyin. <em>Sıkıştır ve kaydet</em> ile önizlemeyi kontrol edip yeni dosyayı kaydedin.</p>
-          </div>
-        </article>
-
-        <!-- Belge Tarayıcı -->
-        <article class="card card--wide reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/tarayici-1600.webp" srcset="assets/shots/tarayici-960.webp 960w, assets/shots/tarayici-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Belge Tarayıcı: tarama, belge ekleme, PDF kaydetme, yazdırma ve gönderme düğmeleri tek üst çubukta."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.7</p>
-            <h3>Belge Tarayıcı</h3>
-            <p>Tarayıcıdan belge alır, sayfaları listeler ve tek tuşla PDF, JPG ya da PNG olarak kaydeder. Görüntü iyileştirme seçenekleriyle soluk veya eğik taranmış sayfaları netleştirebilir, doğrudan yazdırabilir ya da Messenger'da birine gönderebilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Belge Merkezi'nden <em>Tara</em>'yı açın, tarayıcıyı seçin ve <em>Tara</em>'ya basın. <em>PDF olarak kaydet</em> veya <em>Gönder</em> ile devam edin.</p>
-          </div>
-        </article>
-
-        <!-- Sihirli Silgi -->
-        <article class="card card--wide reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/sihirli-silgi-1600.webp" srcset="assets/shots/sihirli-silgi-960.webp 960w, assets/shots/sihirli-silgi-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Görsel Stüdyo: Sihirli Silgi aracı, fırça seçenekleri ve görsel önizlemesi."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.8</p>
-            <h3>Sihirli Silgi Pro</h3>
-            <p>Bir fotoğrafta ya da taranmış görselde istemediğiniz bir yeri boyayıp silersiniz; uygulama o alanı çevresiyle uyumlu şekilde doldurur. Görsel Stüdyo'da arka plan kaldırma, netleştirme, büyütme ve renk düzeltme araçları da vardır.</p>
-            <p><b>Nasıl kullanılır:</b> Belge Merkezi'nde <em>Görsel İyileştir</em>'i açın, görseli yükleyin. Soldan <em>Sihirli Silgi</em>'yi seçip silmek istediğiniz alanı boyayın, <em>Boyanan alanı doldur</em>'a basın.</p>
-          </div>
-        </article>
-
-        <!-- İlmühaber -->
-        <article class="card card--wide reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/ilmuhaber-1600.webp" srcset="assets/shots/ilmuhaber-960.webp 960w, assets/shots/ilmuhaber-1600.webp 1600w" sizes="(min-width: 961px) 58vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="İlmühaber Hazırlama: solda malik bilgileri formu, sağda canlı belge önizlemesi."></figure></div>
-          <div class="card__body">
-            <p class="card__no">04.9</p>
-            <h3>İlmühaber Hazırlama</h3>
-            <p>Malik, kurum ve taşınmaz bilgilerini adım adım girersiniz; belge sağ tarafta canlı olarak oluşur. Word veya PDF olarak indirebilir, yazdırabilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> <em>İlmühaber Hazırla</em>'yı açın, alanları doldurun; denemek için <em>Örnek Doldur</em>'a basabilirsiniz. Sağdaki belgeyi kontrol edip <em>Word İndir</em> ya da <em>Yazdır</em>'ı seçin.</p>
-          </div>
-        </article>
-
-        <!-- TK-HazırCevap -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/hazircevap-1600.webp" srcset="assets/shots/hazircevap-960.webp 960w, assets/shots/hazircevap-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TK-HazırCevap: kategorilere ayrılmış hazır yanıt şablonları ve mesaj metni."></figure></div>
-          <div class="card__body">
-            <p class="card__no">05</p>
-            <h3>TK-HazırCevap</h3>
-            <p>Sık yazılan yanıtlar hazır şablonlar halinde durur: bilgilendirme, eksik evrak, hatalı evrak ve başvuru kapatma. Şablonu seçip boş alanları doldurur, metni kopyalayıp ilgili yere yapıştırırsınız.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>TK-HazırCevap</em>'ı açın, kategoriyi ve şablonu seçin. Alanları doldurup <em>Kopyala</em>'ya basın.</p>
-          </div>
-        </article>
-
-        <!-- Tapu Hesapları -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/tapu-hesaplari-1600.webp" srcset="assets/shots/tapu-hesaplari-960.webp 960w, assets/shots/tapu-hesaplari-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Tapu Hesapları: tapu harcı hesabı, satış bedeli ve emlak vergisi değeri alanları, sonuç paneli."></figure></div>
-          <div class="card__body">
-            <p class="card__no">06</p>
-            <h3>Tapu Hesapları</h3>
-            <p>Pay/payda (yüzde), hisse devri, miras payı ve tapu harcı hesaplarını yapar. 3/8 gibi kesirli girişleri anlar; sonucu tek tıkla kopyalarsınız.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Tapu Hesapları</em>'nı açın, üstteki sekmelerden hesap türünü seçin. Değerleri girip sonuçtaki kopyala düğmesini kullanın.</p>
-          </div>
-        </article>
-
-        <!-- Müzik -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/muzik-1600.webp" srcset="assets/shots/muzik-960.webp 960w, assets/shots/muzik-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Müzik Çalar: radyo istasyonları ve tür filtresi."></figure></div>
-          <div class="card__body">
-            <p class="card__no">07</p>
-            <h3>Müzik Çalar</h3>
-            <p>Çalışırken arka planda radyo dinler ya da kendi müzik listenizi çalarsınız. İstasyonları tür ve ülkeye göre filtreleyebilir, favorilerinizi işaretleyebilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Müzik Çalar</em>'ı açın, bir istasyon seçin. Üstteki sekmelerden YouTube ve yerel kitaplığa geçebilirsiniz.</p>
-          </div>
-        </article>
-
-        <!-- TK-Asistan -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/tk-asistan-1600.webp" srcset="assets/shots/tk-asistan-960.webp 960w, assets/shots/tk-asistan-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TK-Asistan: kendi Google anahtarınızla bağlanma ekranı."></figure></div>
-          <div class="card__body">
-            <p class="card__no">08</p>
-            <h3>TK-Asistan</h3>
-            <p>Google Gemini ile çalışan bir yardımcıdır. Kendi Google anahtarınızla çalışır; anahtar yalnızca sizin bilgisayarınızda saklanır. Soru sorabilir, hazır cevap, hesap ve belge işlerinde kısayol isteyebilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> <em>TK-Asistan</em>'ı açın, ekrandaki adımları izleyip anahtarınızı bir kez girin. Öneri kartlarından birine tıklayarak sohbeti başlatın.</p>
-          </div>
-        </article>
-
-        <!-- Mevzuat -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/mevzuat-1600.webp" srcset="assets/shots/mevzuat-960.webp 960w, assets/shots/mevzuat-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Mevzuat Bankası: kategorilere ayrılmış mevzuat listesi ve arama alanı."></figure></div>
-          <div class="card__body">
-            <p class="card__no">09</p>
-            <h3>Mevzuat Bankası</h3>
-            <p>Kanun, yönetmelik, genelge ve talimatları kategorilere ayrılmış olarak bir arada sunar. Adıyla arayabilir, yan panelde okuyabilir ya da PDF Merkezi'nde açabilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Mevzuat Bankası</em>'nı açın; arama kutusuna kelime yazın veya kategoriden seçin. Bir kayda tıklayıp okuyun.</p>
-          </div>
-        </article>
-
-        <!-- Profil -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/profil-1600.webp" srcset="assets/shots/profil-960.webp 960w, assets/shots/profil-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Profil ve Ayarlar: kimlik, iletişim, yazı boyutu ve sürüm bilgisi."></figure></div>
-          <div class="card__body">
-            <p class="card__no">10</p>
-            <h3>Profil &amp; Ayarlar</h3>
-            <p>Adınız, unvanınız, durum mesajınız ve iletişim bilgilerinizi düzenlersiniz. Arayüz yazı boyutunu (Küçük, Orta, Büyük) seçebilir, uygulama sürümünü ve güncellemeleri buradan denetleyebilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Sağ üstteki adınıza ya da sol menüdeki <em>Profil &amp; Ayarlar</em>'a tıklayın. Bilgilerinizi değiştirip kaydedin.</p>
-          </div>
-        </article>
-
-        <!-- Namaz -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/namaz-1600.webp" srcset="assets/shots/namaz-960.webp 960w, assets/shots/namaz-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Namaz Vakitleri: günün vakitleri ve sonraki vakte kalan süre."></figure></div>
-          <div class="card__body">
-            <p class="card__no">11</p>
-            <h3>Namaz Vakitleri</h3>
-            <p>İl ve ilçenize göre Diyanet vakitlerini ve sonraki vakte kalan süreyi gösterir. Zikirmatik, kaza defteri ve kerahat vakitleri de aynı ekrandadır.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Namaz Vakitleri</em>'ni açın, konumunuzu seçin. Alt bölümlerden zikirmatik veya kaza defterine geçin.</p>
-          </div>
-        </article>
-
-        <!-- Kur'an -->
-        <article class="card reveal">
-          <div class="card__media"><figure class="frame"><img src="assets/shots/kuran-1600.webp" srcset="assets/shots/kuran-960.webp 960w, assets/shots/kuran-1600.webp 1600w" sizes="(min-width: 961px) 52vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Kur'an-ı Kerim: Arapça metin ve Türkçe meal yan yana."></figure></div>
-          <div class="card__body">
-            <p class="card__no">12</p>
-            <h3>Kur'an-ı Kerim</h3>
-            <p>Arapça metin ile Türkçe meali yan yana okursunuz. Sesli dinleyebilir, ayetleri favorilerinize ekleyebilir, yazı boyutunu ayarlayabilirsiniz.</p>
-            <p><b>Nasıl kullanılır:</b> Sol menüden <em>Kur'an-ı Kerim</em>'i açın, sureyi seçin. Okuma seçeneklerinden yazı boyutunu değiştirin.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 KURULUM -->
-    <section class="section section--tint" id="kurulum" aria-labelledby="kur-title">
-      <div class="wrap head reveal">
-        <p class="eyebrow">Kurulum</p>
-        <h2 id="kur-title" class="h2">Hızlı Kurulum ile <em>üç adım.</em></h2>
-        <p class="lede">İndirdiğiniz dosya yaklaşık 1 MB'tır; uygulamanın kendisi kurulum sırasında internetten indirilir ve doğrulanır. Kurulum için yönetici izni gerekmez.</p>
-        <img class="sus-baslik" src="assets/tezhip/baslik-susu.webp" alt="" width="360" height="120" loading="lazy">
-      </div>
-      <ol class="wrap steps3">
-        <li class="step3 reveal">
-          <span class="step3__no">1</span>
-          <figure class="frame"><img src="assets/shots/kurulum-1-1600.webp" srcset="assets/shots/kurulum-1-960.webp 960w, assets/shots/kurulum-1-1600.webp 1600w" sizes="(min-width: 961px) 32vw, 92vw" width="1960" height="1320" loading="lazy" decoding="async" alt="Kurulum sihirbazı birinci ekran: TKGMNetChat'e hoş geldiniz, kısayol ve güvenlik duvarı seçenekleri."></figure>
-          <h3>İndirin ve çalıştırın</h3>
-          <p><b>Hızlı Kurulum (~1 MB)</b> düğmesine basın, inen <strong>TKGMNetChat-Kurulum.exe</strong> dosyasına çift tıklayın. Sihirbaz sizi karşılar.</p>
-        </li>
-        <li class="step3 reveal">
-          <span class="step3__no">2</span>
-          <figure class="frame"><img src="assets/shots/kurulum-2-1600.webp" srcset="assets/shots/kurulum-2-960.webp 960w, assets/shots/kurulum-2-1600.webp 1600w" sizes="(min-width: 961px) 32vw, 92vw" width="1960" height="1320" loading="lazy" decoding="async" alt="Kurulum sihirbazı ikinci ekran: Kullanıcı Sözleşmesi ve KVKK Aydınlatma Metni onayı."></figure>
-          <h3>Onaylayıp kurun</h3>
-          <p>Kullanıcı Sözleşmesi ve KVKK metnini okuyup onay kutularını işaretleyin. <strong>Onayla ve Kur</strong>'a basın; uygulama indirilip kurulur, sonunda <strong>TKGMNetChat'i Başlat</strong> düğmesi çıkar.</p>
-        </li>
-        <li class="step3 reveal">
-          <span class="step3__no">3</span>
-          <figure class="frame"><img src="assets/shots/giris-1600.webp" srcset="assets/shots/giris-960.webp 960w, assets/shots/giris-1600.webp 1600w" sizes="(min-width: 961px) 32vw, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="TKGMNetChat giriş ekranı: sicil numarası ve parola alanları."></figure>
-          <h3>Giriş yapın</h3>
-          <p>Uygulama açılınca <strong>sicil numaranız ve parolanızla</strong> girin. Hesabınız yoksa davet kodunuzla oluşturabilir, aynı ofis ağındaysanız misafir olarak da deneyebilirsiniz.</p>
-        </li>
-      </ol>
-      <div class="wrap duo">
-        <article class="panel reveal">
-          <h3>Sistem gereksinimleri</h3>
-          <ul>
-            <li><strong>İşletim sistemi:</strong> Windows 10 veya Windows 11, 64 bit</li>
-            <li><strong>Resmi Senet düzeltme için:</strong> Microsoft Word 2010 veya üzeri</li>
-            <li><strong>Kurulum:</strong> İnternet bağlantısı (uygulama kurulum sırasında indirilir), yaklaşık 1,5 GB boş disk alanı</li>
-            <li><strong>Yönetici izni:</strong> Gerekmez; uygulama sizin kullanıcı klasörünüze kurulur</li>
-          </ul>
-        </article>
-        <article class="panel panel--gold reveal">
-          <img class="kosebent kosebent--br" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
-          <h3>Antivirüs veya Windows uyarısı çıkarsa</h3>
-          <p>Uygulama henüz dijital olarak imzalı değildir. Bu yüzden Windows ilk açılışta <strong>“Bilgisayarınızı koruduk”</strong> ya da antivirüs programınız bir uyarı gösterebilir.</p>
-          <p>Windows uyarısında <strong>Ek bilgi</strong> (bazı sürümlerde “Daha fazla bilgi”) bağlantısına, ardından <strong>Yine de çalıştır</strong> düğmesine basın. Antivirüs programınızın engellediği bir durumda uygulamanın kendisi size Türkçe bir açıklama gösterir; dosyanın doğru olduğundan emin değilseniz kurulumu iptal edip bize yazın.</p>
-          <p>Kurum bilgisayarına kurmadan önce bilgi işlem biriminize haber vermenizi öneririz.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SSS -->
-    <section class="section" id="sss" aria-labelledby="sss-title">
-      <div class="wrap faq">
-        <h3 id="sss-title">Sık sorulan sorular</h3>
-        <details>
-          <summary>TKGMNetChat nedir, resmî bir TKGM uygulaması mı?</summary>
-          <p>Tapu ve Kadastro çalışanlarının birbirine güvenle yazabileceği, belge ve PDF işlerini yürütebileceği Windows uygulamasıdır. TKGM'nin resmî uygulaması değildir; bir personelin gönüllü çalışmasıdır.</p>
-        </details>
-        <details>
-          <summary>İndirme dosyası neden bu kadar küçük (~1 MB)?</summary>
-          <p>Hızlı Kurulum bir web kurulumudur: yaklaşık 1 MB'lık küçük bir kurulum programı iner, uygulamanın kendisini kurulum sırasında internetten indirip doğrular ve kurar. Bu yüzden kurulum sırasında internet bağlantısı gerekir.</p>
-        </details>
-        <details>
-          <summary>Windows “bilgisayarınız korundu” dedi. Ne yapmalıyım?</summary>
-          <p>Uyarıdaki <strong>Ek bilgi</strong> (bazı sürümlerde “Daha fazla bilgi”) bağlantısına, ardından <strong>Yine de çalıştır</strong> düğmesine basın. Uyarı, dosyanın henüz dijital imzalı olmamasından çıkar.</p>
-        </details>
-        <details>
-          <summary>Hangi bilgisayarlarda çalışır?</summary>
-          <p>Windows 10 ve Windows 11, 64 bit. Resmi Senet belgelerini düzeltmek için bilgisayarınızda Microsoft Word 2010 veya üzeri yüklü olmalıdır.</p>
-        </details>
-        <details>
-          <summary>Kurmak için yönetici izni gerekir mi?</summary>
-          <p>Hayır. Uygulama yalnızca sizin kullanıcı klasörünüze kurulur. Yerel ağ mesajlaşması için güvenlik duvarı izni seçiliyse Windows yalnız o adım için bir kez onay ister; vermezseniz kurulum yine tamamlanır.</p>
-        </details>
-        <details>
-          <summary>Hesabım yok. Nasıl girerim?</summary>
-          <p>Giriş ekranındaki <strong>Davet Kodum Var</strong> düğmesiyle, size verilen davet koduyla hesabınızı oluşturabilirsiniz. Aynı ofis ağındaysanız misafir girişini de deneyebilirsiniz.</p>
-        </details>
-        <details>
-          <summary>Güncellemeler nasıl gelir?</summary>
-          <p>Uygulama yeni sürümü kendisi denetler ve arka planda indirir; güncelleme sihirbazsız kurulur, mesajlarınız ve ayarlarınız korunur. Profil &amp; Ayarlar'dan elle de denetleyebilirsiniz.</p>
-        </details>
-        <details>
-          <summary>Belgelerim bir yere yükleniyor mu?</summary>
-          <p>Belge &amp; PDF Merkezi'ndeki düzeltme, tarama, sıkıştırma ve ilmühaber işleri bilgisayarınızda yapılır; belgeleriniz bir sunucuya yüklenmez. Orijinal dosyanıza dokunulmaz.</p>
-        </details>
-        <details>
-          <summary>Yeni sürümde neler değişti?</summary>
-          <p>Sayfanın yukarısındaki sürüm etiketi her zaman en son sürümü gösterir. Ayrıntılı değişiklik listesi <a href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases" rel="noopener">sürüm notlarında</a> yer alır.</p>
-        </details>
-      </div>
-
-      <div class="wrap final reveal">
-        <h2 class="final__title">Kurmaya hazırsanız, <em>buradan başlayın.</em></h2>
-        <div class="cta">
-          <a class="btn btn--lg" data-download href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe">
-            <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Hızlı Kurulum (~1 MB)
-          </a>
-          <p class="cta__meta"><span data-version>v1.0.11</span> · Windows 10 ve 11, 64 bit</p>
+      </section>
+      <section class="wrap block" id="galeri">
+        <h2 class="center">Tüm araçlar</h2>
+        <div class="search">
+          <label for="ara">Araç ara</label
+          ><input id="ara" type="search" placeholder="Örneğin hisse, miras, PDF, senet" /><output
+            for="ara"
+            aria-live="polite"
+            >24 araç</output
+          >
         </div>
-        <div class="contact">
-          <img class="kosebent kosebent--tl" src="assets/tezhip/kosebent-kucuk.webp" alt="" width="46" height="46" loading="lazy">
-          <h3>İletişim</h3>
-          <p>Soru, öneri ve geri bildirimleriniz için yazabilirsiniz.</p>
-          <a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a>
+        <div class="grid">
+          <button class="card" id="ana-sayfa" data-shot="ana-sayfa">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Ana Sayfa ekranı"
+                src="assets/shots/ana-sayfa-960.webp"
+                srcset="assets/shots/ana-sayfa-960.webp 960w, assets/shots/ana-sayfa-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Ana Sayfa</strong><span>Duyurular, son belgeleriniz ve çevrimiçi arkadaşlarınız tek ekranda.</span>
+          </button>
+          <button class="card" id="messenger" data-shot="messenger">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Messenger ekranı"
+                src="assets/shots/messenger-960.webp"
+                srcset="assets/shots/messenger-960.webp 960w, assets/shots/messenger-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Messenger</strong><span>Şifreli yazışma, dosya paylaşımı, sesli ve görüntülü arama, ekran paylaşma.</span>
+          </button>
+          <button class="card" id="ag-haritasi" data-shot="ag-haritasi">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="900"
+                alt="Ağ Haritası ekranı"
+                src="assets/shots/ag-haritasi-960.webp"
+                srcset="assets/shots/ag-haritasi-960.webp 960w, assets/shots/ag-haritasi-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Ağ Haritası</strong><span>Kim çevrimiçi, hangi müdürlükte, hangi görevde; aradığınız kişiyi bulun.</span>
+          </button>
+          <button class="card" id="baglanti-testi" data-shot="baglanti-testi">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="509"
+                alt="Bağlantı testi ekranı"
+                src="assets/shots/baglanti-testi-960.webp"
+                srcset="
+                  assets/shots/baglanti-testi-960.webp   960w,
+                  assets/shots/baglanti-testi-1600.webp 1600w
+                "
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Bağlantı testi</strong><span>Arama veya ekran paylaşımı başlamazsa olası nedenleri gösterir.</span>
+          </button>
+          <button class="card" id="resmi-senet" data-shot="resmi-senet">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Resmî Senet ekranı"
+                src="assets/shots/resmi-senet-960.webp"
+                srcset="assets/shots/resmi-senet-960.webp 960w, assets/shots/resmi-senet-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Resmî Senet</strong><span>TAKBİS'ten çıkan resmî senet, tescil istem belgesi ve TSM Onamı için düzenleme kurallarını uygular.</span>
+          </button>
+          <button class="card" id="resmi-senet-duzenle" data-shot="resmi-senet-duzenle">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Düzenle ekranı"
+                src="assets/shots/resmi-senet-duzenle-960.webp"
+                srcset="
+                  assets/shots/resmi-senet-duzenle-960.webp   960w,
+                  assets/shots/resmi-senet-duzenle-1600.webp 1600w
+                "
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Düzenle</strong><span>Düzeltilmiş belgede son dokunuşları yapın; sayfa çizgileri Word'deki yerinde.</span>
+          </button>
+          <button class="card" id="resmi-senet-yazdir" data-shot="resmi-senet-yazdir">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Yazdır ekranı"
+                src="assets/shots/resmi-senet-yazdir-960.webp"
+                srcset="
+                  assets/shots/resmi-senet-yazdir-960.webp   960w,
+                  assets/shots/resmi-senet-yazdir-1600.webp 1600w
+                "
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Yazdır</strong><span>Önizleme, yazıcı seçimi ve arkalı önlü baskı tek ekranda.</span>
+          </button>
+          <button class="card" id="tapu-hesaplari" data-shot="tapu-hesaplari">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Hisse Devri ekranı"
+                src="assets/shots/tapu-hesaplari-960.webp"
+                srcset="
+                  assets/shots/tapu-hesaplari-960.webp   960w,
+                  assets/shots/tapu-hesaplari-1600.webp 1600w
+                "
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Hisse Devri</strong><span>Hisse ve devir bilgilerini girin; pay, metrekare ve TAKBİS m² payı hazır.</span>
+          </button>
+          <button class="card" id="coklu-devir" data-shot="coklu-devir">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Çoklu Devir ekranı"
+                src="assets/shots/coklu-devir-960.webp"
+                srcset="assets/shots/coklu-devir-960.webp 960w, assets/shots/coklu-devir-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Çoklu Devir</strong><span>Bir satıcının hissesini birden çok alıcıya ve taşınmaza tek işlemde dağıtın.</span>
+          </button>
+          <button class="card" id="miras" data-shot="tapu-hesaplari">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Tapu Hesapları aracından Hisse Devri örneği"
+                src="assets/shots/tapu-hesaplari-960.webp"
+                srcset="
+                  assets/shots/tapu-hesaplari-960.webp   960w,
+                  assets/shots/tapu-hesaplari-1600.webp 1600w
+                "
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Miras Hesabı</strong><span>Mirasçıları birbirine bağlı bir ağaçta görün, payları otomatik hesaplayın.</span>
+          </button>
+          <button class="card" id="belge-merkez" data-shot="belge-merkez">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Belge ve PDF Merkezi ekranı"
+                src="assets/shots/belge-merkez-960.webp"
+                srcset="assets/shots/belge-merkez-960.webp 960w, assets/shots/belge-merkez-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Belge ve PDF Merkezi</strong><span>Belge araçlarınız ve son çalıştığınız dosyalar tek yerde.</span>
+          </button>
+          <button class="card" id="tarayici" data-shot="tarayici">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="716"
+                alt="Belge Tarayıcı ekranı"
+                src="assets/shots/tarayici-960.webp"
+                srcset="assets/shots/tarayici-960.webp 960w, assets/shots/tarayici-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Belge Tarayıcı</strong><span>Besleyicideki evrakı tek basışta, cihaz destekliyorsa arkalı önlü tarayın.</span>
+          </button>
+          <button class="card" id="pdf-duzenle" data-shot="pdf-duzenle">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="PDF Düzenle ekranı"
+                src="assets/shots/pdf-duzenle-960.webp"
+                srcset="assets/shots/pdf-duzenle-960.webp 960w, assets/shots/pdf-duzenle-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>PDF Düzenle</strong><span>Birden çok PDF'i sekmelerde açın, sayfaları düzenleyin.</span>
+          </button>
+          <button class="card" id="ocr" data-shot="ocr">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Metin Tanıma (OCR) ekranı"
+                src="assets/shots/ocr-960.webp"
+                srcset="assets/shots/ocr-960.webp 960w, assets/shots/ocr-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Metin Tanıma (OCR)</strong><span>Taranmış sayfadaki yazıyı kopyalanabilir Türkçe metne çevirin.</span>
+          </button>
+          <button class="card" id="boyut-dusur" data-shot="boyut-dusur">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="PDF Boyut Düşür ekranı"
+                src="assets/shots/boyut-dusur-960.webp"
+                srcset="assets/shots/boyut-dusur-960.webp 960w, assets/shots/boyut-dusur-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>PDF Boyut Düşür</strong><span>Sisteme sığmayan PDF'leri küçültün, okunurluğu önizlemede kontrol edin.</span>
+          </button>
+          <button class="card" id="sihirli-silgi" data-shot="sihirli-silgi">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Sihirli Silgi Pro ekranı"
+                src="assets/shots/sihirli-silgi-960.webp"
+                srcset="assets/shots/sihirli-silgi-960.webp 960w, assets/shots/sihirli-silgi-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Sihirli Silgi Pro</strong><span>Sayfadaki leke ve istenmeyen izleri silin, önce ve sonrasını karşılaştırın.</span>
+          </button>
+          <button class="card" id="ilmuhaber" data-shot="ilmuhaber">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="İlmühaber ekranı"
+                src="assets/shots/ilmuhaber-960.webp"
+                srcset="assets/shots/ilmuhaber-960.webp 960w, assets/shots/ilmuhaber-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>İlmühaber</strong><span>Bilgileri bir kez girin; kurallara uygun ilmühaber A4 olarak hazır.</span>
+          </button>
+          <button class="card" id="hazircevap" data-shot="hazircevap">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="TK-HazırCevap ekranı"
+                src="assets/shots/hazircevap-960.webp"
+                srcset="assets/shots/hazircevap-960.webp 960w, assets/shots/hazircevap-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>TK-HazırCevap</strong><span>Vatandaşa sık verilen cevapları ve bilgilendirme metinlerini hazır bulun.</span>
+          </button>
+          <button class="card" id="tk-asistan" data-shot="tk-asistan">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="TK-Asistan ekranı"
+                src="assets/shots/tk-asistan-960.webp"
+                srcset="assets/shots/tk-asistan-960.webp 960w, assets/shots/tk-asistan-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>TK-Asistan</strong><span>Hisse, miras ya da mevzuat sorunuzu yazın; sizi doğru araca ve kaynağa götürsün.</span>
+          </button>
+          <button class="card" id="mevzuat" data-shot="mevzuat">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Mevzuat Bankası ekranı"
+                src="assets/shots/mevzuat-960.webp"
+                srcset="assets/shots/mevzuat-960.webp 960w, assets/shots/mevzuat-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Mevzuat Bankası</strong><span>Tapu Kanunu'ndan yönetmeliklere, kayıtlı belgelerde aradığınız maddeyi bulun.</span>
+          </button>
+          <button class="card" id="muzik" data-shot="muzik">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Müzik Çalar ekranı"
+                src="assets/shots/muzik-960.webp"
+                srcset="assets/shots/muzik-960.webp 960w, assets/shots/muzik-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Müzik Çalar</strong><span>Çalışırken bilgisayarınızdaki müziği dinleyin.</span>
+          </button>
+          <button class="card" id="namaz" data-shot="namaz">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Namaz Vakitleri ekranı"
+                src="assets/shots/namaz-960.webp"
+                srcset="assets/shots/namaz-960.webp 960w, assets/shots/namaz-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Namaz Vakitleri</strong><span>Bulunduğunuz ilçenin vakitleri ve bir sonraki vakte kalan süre.</span>
+          </button>
+          <button class="card" id="kuran" data-shot="kuran">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Kur’an-ı Kerim ekranı"
+                src="assets/shots/kuran-960.webp"
+                srcset="assets/shots/kuran-960.webp 960w, assets/shots/kuran-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Kur'an-ı Kerim</strong><span>Sureleri Arapça metni ve Türkçe mealiyle okuyun.</span>
+          </button>
+          <button class="card" id="profil" data-shot="profil">
+            <span class="thumb"
+              ><img
+                loading="lazy"
+                width="1600"
+                height="901"
+                alt="Profil ve Ayarlar ekranı"
+                src="assets/shots/profil-960.webp"
+                srcset="assets/shots/profil-960.webp 960w, assets/shots/profil-1600.webp 1600w"
+                sizes="(max-width: 600px) 92vw, 36vw"
+            /></span>
+            <strong>Profil ve Ayarlar</strong><span>Bilgileriniz, yazı boyutu, kurtarma e-postası ve güncellemeler.</span>
+          </button>
         </div>
+      </section>
+      <section class="band" id="yenilikler">
+        <div class="wrap split">
+          <div>
+            <h2>Bu sürümde neler var?</h2>
+            <p>v1.0.12 ile gelen yenilikler</p>
+          </div>
+          <ol>
+            <li>Resmî Senet’te “Word’de aç” ile düzeltilen belge yine asıl dosyanın yanına <b>-OTODÜZELTME</b> etiketiyle kaydedilir.</li>
+            <li>Resmî Senet’te elle eklenen tanık beyanı ve imza bloğu belgenin geri kalanı gibi 12 punto ve ortalı çıkar. Tanık, DASK tablosu, belediye yazısı ve vekaletname satırı varken aynı düğmeye basınca bilgiler dolu gelir; düzeltebilir ya da kaldırabilirsiniz.</li>
+            <li>Resmî Senet’te imza yerleşimi değiştirilmediğinde bunun bilgisi sarı satırla gösterilir; belgeyi kaydetmek için ayrıca onay istenmez.</li>
+            <li>Belge Tarayıcı, besleyicideki sayfaları tek seferde tarar ve desteklenen cihazlarda arkalı önlü tararken boş arka sayfaları atlayabilir.</li>
+            <li>Yazdır ekranında arkalı önlü yazdırırken uzun veya kısa kenarı seçebilir, otomatik çift yüz desteği yoksa kâğıtları elle çevirebilirsiniz. Yazdırdıktan sonra girişin ve bağlantının kesilmesi düzeltildi.</li>
+            <li>Kurum ağının farklı bölümlerinde de sesli ve görüntülü arama, ekran paylaşımı ve Yardım İste özelliklerini kullanabilir, sorunları Ağ Haritası’ndaki Bağlantı testi ile inceleyebilirsiniz. Ağ Haritası’nda “misafirde kapalı” yazısı daha kolay okunur, ağda kimse yokken ortadaki resim düzgün açılır.</li>
+            <li>Ağ Tanılama penceresinde bilgiler yan yana, tek ekranda ve kaydırmadan görünür.</li>
+            <li>Tapu Hesapları’nda Çoklu Devir ile bir satıcının farklı taşınmazlardaki hisselerini birden fazla alıcıya dağıtabilir, sonucu TAKBİS için kopyalayabilirsiniz.</li>
+            <li>İlmühaber: tutanaktaki bilgiler nüfusla karşılaştırılıp “bir kimse yoktur / başkaca bir kimse yoktur” cümlesi ve hata açıklaması otomatik kuruluyor.</li>
+            <li>Resmî Senet’te yer varsa metinle taraflar arasında bir satır boşluk bırakılır, imzanın altında sekiz satırdan az yer kalırsa sonraki bölüm yeni sayfadan başlar.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="wrap block" id="guvenlik">
+        <h2 class="center">Bilgileriniz nasıl korunur?</h2>
+        <div class="three">
+          <article>
+            <h3>Mesajların içeriği</h3>
+            <p>Yazışmalarınız uçtan uca şifrelenir; gruptan çıkan kişi sonraki mesajları okuyamaz.</p>
+          </article>
+          <article>
+            <h3>Kurum ağı</h3>
+            <p>Yerel ağda internetsiz yazışabilirsiniz. Çevrim içi hizmetlerde hesap bilgileri ve şifreli mesajlar sunucuya iletilebilir.</p>
+          </article>
+          <article>
+            <h3>Bilgisayarınızda kalanlar</h3>
+            <p>Senetler ve PDF’ler kendi bilgisayarınızda işlenir. Paylaştığınız dosyalar alıcılara iletilir.</p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block" id="kurulum">
+        <h2 class="center">Üç adımda kurulum</h2>
+        <div class="three steps">
+          <article>
+            <button data-shot="kurulum-1">
+              <img
+                loading="lazy"
+                width="1600"
+                height="859"
+                src="assets/shots/kurulum-1-960.webp"
+                alt="Kurulum başlangıcı ve kısayol seçenekleri"
+              />
+            </button>
+            <h3>1. İndirin</h3>
+            <p>Yaklaşık 1 MB'lık Hızlı Kurulum dosyasını indirin.</p>
+          </article>
+          <article>
+            <button data-shot="kurulum-2">
+              <img
+                loading="lazy"
+                width="1600"
+                height="859"
+                src="assets/shots/kurulum-2-960.webp"
+                alt="Kurulum sözleşmesi ve aydınlatma metni"
+              />
+            </button>
+            <h3>2. Çalıştırın</h3>
+            <p>Seçenekleri inceleyip onaylayın. Gerisini kendisi indirip kurar.</p>
+          </article>
+          <article>
+            <button data-shot="giris">
+              <img
+                loading="lazy"
+                width="1600"
+                height="900"
+                src="assets/shots/giris-960.webp"
+                alt="Sicil ve parola alanlarıyla giriş ekranı"
+              />
+            </button>
+            <h3>3. Başlayın</h3>
+            <p>Misafir girişiyle size açık araçları hemen kullanmaya başlayın.</p>
+          </article>
+        </div>
+        <div class="requirements">
+          <p>
+            <b>Windows 10/11 · 64 bit</b> · Kurulum için internet, Resmî Senet düzeltmeleri için Microsoft
+            Word 2010 veya üzeri gerekir.
+          </p>
+          <p>Windows "Bilinmeyen yayımcı" uyarısı verebilir. Dosyanın kaynağından emin değilseniz kurulumu durdurup bilgi işlem biriminize danışın.</p>
+          <a
+            class="cta"
+            data-download
+            href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases/latest/download/TKGMNetChat-Kurulum.exe"
+            >Hızlı Kurulum (~1 MB)</a
+          >
+        </div>
+      </section>
+      <section class="wrap block split" id="sss">
+        <div>
+          <h2>Sık sorulan sorular</h2>
+          <p>İletişim için <a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a></p>
+        </div>
+        <div>
+          <details>
+            <summary>Ücretli mi?</summary>
+            <p>Hayır, tamamen ücretsiz.</p>
+          </details>
+          <details>
+            <summary>İnternet gerekir mi?</summary>
+            <p>Kurum ağında internetsiz yazışabilirsiniz. Hızlı Kurulum, güncellemeler, çevrim içi içerikler ve bazı ek paketler için internet gerekir.</p>
+          </details>
+          <details>
+            <summary>Belgelerim bir yere gönderiliyor mu?</summary>
+            <p>Senetler ve PDF'ler kendi bilgisayarınızda işlenir. Paylaştığınız belgeler alıcılara iletilir.</p>
+          </details>
+          <details>
+            <summary>Hangi Windows sürümlerinde çalışır?</summary>
+            <p>Windows 10 ve 11, 64 bit.</p>
+          </details>
+          <details>
+            <summary>Bir sorun yaşarsam?</summary>
+            <p><a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a> adresine yazın; uygulamadaki Bağlantı testi ve tanı raporları sorunu hızla bulmamıza yardım eder.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <img
+          src="assets/tezhip/shell-handwritten.png"
+          alt="Türkiye’nin Her Yerinde"
+          width="124"
+          height="44"
+        />
+        <p>Güvenli İletişim, Güçlü Yarınlar</p>
+        <strong>TOPRAĞIMIZ ORTAK GELECEĞİMİZ</strong>
+        <p>
+          TKGMNetChat <span data-version>Son sürüm</span> · <a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a> · TKGM’nin resmî uygulaması değildir. Bir personelin
+          gönüllü çalışmasıdır.
+        </p>
       </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot__in">
-      <span class="wordmark"><b>TKGM</b>NetChat</span>
-      <p>TKGM'nin resmî uygulaması değildir; bir personelin gönüllü çalışmasıdır.</p>
-      <nav aria-label="Alt bağlantılar">
-        <a href="https://github.com/TKGMNetChat/tkgmnetchat.github.io/releases" rel="noopener">Tüm sürümler</a>
-        <a href="#moduller">Modüller</a>
-        <a href="#kurulum">Kurulum</a>
-        <a href="#sss">Sık sorulanlar</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="app.js" defer></script>
-</body>
+    </footer>
+    <dialog aria-labelledby="caption">
+      <div class="bar">
+        <h2 id="caption"></h2>
+        <button class="zoom">Yakınlaştır</button><button class="close">Kapat</button>
+      </div>
+      <div class="preview" tabindex="0" role="region" aria-label="Büyük görsel"><img alt="" /></div>
+      <div class="controls">
+        <button class="prev">← Önceki</button><button class="next">Sonraki →</button>
+      </div>
+    </dialog>
+  </body>
 </html>

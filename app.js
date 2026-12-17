@@ -1,22 +1,22 @@
-/* TKGMNetChat tanıtım sitesi — SITE-v1.0.11
-   Sürüm etiketi: GitHub'daki en son sürümün etiketi; okunamazsa tek yedek sabit SURUM.
+/* TKGMNetChat tanıtım sitesi — SITE-V4
    İndirme bağlantısı her zaman GitHub'daki EN SON sürümün Hızlı Kurulum dosyasına gider
    (releases/latest/download/<dosya adı>). */
-(() => {
+;(() => {
   'use strict'
 
-  const SURUM = 'v1.0.11'
   const REPO = 'TKGMNetChat/tkgmnetchat.github.io'
   const INDIRME = `https://github.com/${REPO}/releases/latest/download/TKGMNetChat-Kurulum.exe`
 
-  const $ = (s, r = document) => r.querySelector(s)
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s))
 
-  // Sürüm numarası tek kaynaktan gösterilir: önce GitHub'daki en son sürümün etiketi, olmazsa SURUM.
-  const surumYaz = (v) => $$('[data-version]').forEach((n) => { n.textContent = v })
-  surumYaz(SURUM)
+  const surumYaz = (v) =>
+    $$('[data-version]').forEach((n) => {
+      n.textContent = v
+    })
   // Ana indirme düğmeleri: her zaman en son sürümün Hızlı Kurulum dosyası.
-  $$('[data-download]').forEach((a) => { a.href = INDIRME })
+  $$('[data-download]').forEach((a) => {
+    a.href = INDIRME
+  })
 
   const surumGetir = async () => {
     const ctrl = new AbortController()
@@ -30,28 +30,112 @@
       const rel = await res.json()
       const tag = String(rel.tag_name || '').trim()
       if (tag) surumYaz(/^v/i.test(tag) ? tag : `v${tag}`)
-    } catch { /* yedek sabit zaten yazıldı */ } finally { clearTimeout(timer) }
+    } catch {
+      /* GitHub yanıt vermezse sayfadaki “Son sürüm” metni kalır. */
+    } finally {
+      clearTimeout(timer)
+    }
   }
   surumGetir()
+})()
+;(() => {
+  const find = (selector) => document.querySelector(selector)
+  const header = find('header')
+  const menu = find('.menu')
+  const nav = find('nav')
+  function toggleMenu(open) {
+    menu.setAttribute('aria-expanded', String(open))
+    nav.classList.toggle('open', open)
+    if (open) nav.querySelector('a').focus()
+  }
+  menu.onclick = () => toggleMenu(!nav.classList.contains('open'))
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target)) toggleMenu(false)
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      toggleMenu(false)
+      menu.focus()
+    }
+  })
+  matchMedia('(max-width:1050px)').addEventListener('change', () => toggleMenu(false))
+  const hero = find('.hero')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  function scrollEffects() {
+    header.classList.toggle('scrolled', scrollY > 60)
+    if (!reduced.matches && scrollY < 1200) {
+      hero.style.setProperty('--shift', Math.min(40, scrollY * 0.08) + 'px')
+    }
+  }
+  addEventListener('scroll', scrollEffects, { passive: true })
+  scrollEffects()
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show')
+        observer.unobserve(entry.target)
+      }
+  })
+  document.querySelectorAll('.feature,.three').forEach((el) => observer.observe(el))
 
-  // Üst çubuk: kaydırınca sakin cam zemin.
-  const nav = $('#nav')
-  if (nav) {
-    let ticking = false
-    const update = () => { ticking = false; nav.classList.toggle('is-stuck', window.scrollY > 8) }
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }
-    update()
-    addEventListener('scroll', onScroll, { passive: true })
+  const cards = [...document.querySelectorAll('.card')]
+  const normalize = (text) =>
+    text
+      .toLocaleLowerCase('tr')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replaceAll('ı', 'i')
+  const search = find('#ara')
+  search.oninput = () => {
+    const query = normalize(search.value.trim())
+    find('.grid').classList.toggle('filtered', !!query)
+    for (const card of cards) card.hidden = !normalize(card.textContent).includes(query)
+    const count = cards.filter((c) => !c.hidden).length
+    find('output').textContent = count ? count + ' araç' : 'Sonuç yok'
   }
 
-  // Görünüşe giriş: kısa, yumuşak, yalnız bir kez.
-  const items = $$('.reveal')
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    items.forEach((n) => n.classList.add('is-in'))
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-    items.forEach((n) => io.observe(n))
+  search.oninput()
+  const dialog = find('dialog')
+  const box = find('.preview')
+  const image = box.querySelector('img')
+  const zoom = find('.zoom')
+  let group, current
+  function setZoom(large) {
+    box.classList.toggle('large', large)
+    zoom.textContent = large ? 'Sığdır' : 'Yakınlaştır'
+    box.scrollTo(0, 0)
+  }
+  function render(index) {
+    current = (index + group.length) % group.length
+    const item = group[current]
+    const name = item.dataset.shot
+    const original = item.querySelector('img')
+    image.src = 'assets/shots/' + name + '-1600.webp'
+    image.alt = item.classList.contains('detail') ? find('#' + name + ' img').alt : original.alt
+    find('#caption').textContent = item.querySelector('strong')?.textContent || find('#' + name + ' strong')?.textContent || original.alt
+    setZoom(false)
+  }
+  document.querySelectorAll('[data-shot]').forEach((item) => {
+    item.onclick = () => {
+      group = item.closest('.steps')
+        ? [...document.querySelectorAll('.steps button')]
+        : item.classList.contains('card')
+          ? cards.filter((c) => !c.hidden)
+          : cards
+      const index = group.includes(item) ? group.indexOf(item) : group.findIndex((c) => c.dataset.shot === item.dataset.shot)
+      render(index)
+      dialog.showModal()
+      find('.controls').style.display = group.length === 1 ? 'none' : ''
+      find('.close').focus()
+    }
+  })
+  zoom.onclick = () => setZoom(!box.classList.contains('large'))
+  find('.prev').onclick = () => render(current - 1)
+  find('.next').onclick = () => render(current + 1)
+  find('.close').onclick = () => dialog.close()
+  dialog.onkeydown = (event) => {
+    if (box.classList.contains('large')) return
+    if (event.key === 'ArrowRight') render(current + 1)
+    if (event.key === 'ArrowLeft') render(current - 1)
   }
 })()
