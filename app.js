@@ -37,6 +37,26 @@
     }
   }
   surumGetir()
+
+  const emek = window.TKGM_EFFORT_STATS
+  if (emek && typeof emek === 'object') {
+    const trDate = (iso) => {
+      const p = String(iso || '').split('-')
+      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso || '—'
+    }
+    const set = (key, value) =>
+      $$(`[data-effort="${key}"]`).forEach((n) => {
+        n.textContent = value
+      })
+    set('activeDays', Number(emek.activeDays || 0).toLocaleString('tr-TR'))
+    set('estimatedHours', `~${Number(emek.estimatedHours || 0).toLocaleString('tr-TR')} sa`)
+    set('totalCommits', Number(emek.totalCommits || 0).toLocaleString('tr-TR'))
+    set(
+      'meta',
+      `${trDate(emek.firstCommitDate)} – ${trDate(emek.lastCommitDate)} (${emek.totalCalendarDays} takvim günü) · ${emek.version}`,
+    )
+    if (emek.methodology?.summary) set('methodology', emek.methodology.summary)
+  }
 })()
 ;(() => {
   const find = (selector) => document.querySelector(selector)

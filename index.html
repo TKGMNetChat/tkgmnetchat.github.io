@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="assets/favicon-32.png" />
     <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/effort-stats.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -44,7 +45,7 @@
               >Hızlı Kurulum (~1 MB)</a
             ><a href="#araclar">Araçları keşfet ↓</a>
           </div>
-          <p class="meta"><span data-version>Son sürüm</span> · Windows 10/11 · 64 bit</p>
+          <p class="meta"><span data-version>v1.0.13</span> · Windows 10/11 · 64 bit</p>
         </div>
         <button class="frame" aria-label="Mesajlaşma ekranını büyüt" data-shot="messenger">
           <img
@@ -597,19 +598,18 @@
         <div class="wrap split">
           <div>
             <h2>Bu sürümde neler var?</h2>
-            <p>v1.0.12 ile gelen yenilikler</p>
+            <p>v1.0.13 ile gelen yenilikler</p>
           </div>
           <ol>
-            <li>Resmî Senet’te “Word’de aç” ile düzeltilen belge yine asıl dosyanın yanına <b>-OTODÜZELTME</b> etiketiyle kaydedilir.</li>
-            <li>Resmî Senet’te elle eklenen tanık beyanı ve imza bloğu belgenin geri kalanı gibi 12 punto ve ortalı çıkar. Tanık, DASK tablosu, belediye yazısı ve vekaletname satırı varken aynı düğmeye basınca bilgiler dolu gelir; düzeltebilir ya da kaldırabilirsiniz.</li>
-            <li>Resmî Senet’te imza yerleşimi değiştirilmediğinde bunun bilgisi sarı satırla gösterilir; belgeyi kaydetmek için ayrıca onay istenmez.</li>
-            <li>Belge Tarayıcı, besleyicideki sayfaları tek seferde tarar ve desteklenen cihazlarda arkalı önlü tararken boş arka sayfaları atlayabilir.</li>
-            <li>Yazdır ekranında arkalı önlü yazdırırken uzun veya kısa kenarı seçebilir, otomatik çift yüz desteği yoksa kâğıtları elle çevirebilirsiniz. Yazdırdıktan sonra girişin ve bağlantının kesilmesi düzeltildi.</li>
-            <li>Kurum ağının farklı bölümlerinde de sesli ve görüntülü arama, ekran paylaşımı ve Yardım İste özelliklerini kullanabilir, sorunları Ağ Haritası’ndaki Bağlantı testi ile inceleyebilirsiniz. Ağ Haritası’nda “misafirde kapalı” yazısı daha kolay okunur, ağda kimse yokken ortadaki resim düzgün açılır.</li>
-            <li>Ağ Tanılama penceresinde bilgiler yan yana, tek ekranda ve kaydırmadan görünür.</li>
-            <li>Tapu Hesapları’nda Çoklu Devir ile bir satıcının farklı taşınmazlardaki hisselerini birden fazla alıcıya dağıtabilir, sonucu TAKBİS için kopyalayabilirsiniz.</li>
-            <li>İlmühaber: tutanaktaki bilgiler nüfusla karşılaştırılıp “bir kimse yoktur / başkaca bir kimse yoktur” cümlesi ve hata açıklaması otomatik kuruluyor.</li>
-            <li>Resmî Senet’te yer varsa metinle taraflar arasında bir satır boşluk bırakılır, imzanın altında sekiz satırdan az yer kalırsa sonraki bölüm yeni sayfadan başlar.</li>
+            <li><b>Messenger:</b> Sohbetlerde birden çok dosyayı tek seferde gönderebilirsiniz.</li>
+            <li><b>Ekran paylaşımı ve Yardım İste:</b> Yardım isterken yardım türünü ve kısa notu seçebilir; ekran paylaşımı sırasında ses ve kontrol şeridini kullanabilirsiniz.</li>
+            <li><b>Resmî Senet Hızlı Sıfırla ve Geri Al:</b> İlk düzeltilmiş belgeye tek tıkla dönebilir; düğmelerle veya <code>Ctrl+Z</code> / <code>Ctrl+Y</code> kısayollarıyla geri al / ileri al yapabilirsiniz. Önizleme varsayılan olarak %90 yakınlaştırmayla açılır.</li>
+            <li><b>Tapu Hesapları — 3. zümre miras ağacı:</b> Miras Hesabı artık 3. zümre mirasçılarını da ağaç görünümünde hesaplar ve gösterir.</li>
+            <li><b>Davet Kodlarım:</b> Kayıtlı kullanıcılar Profil ve Ayarlar ekranından davet kodu üretebilir, kopyalayabilir ve kullanım durumunu takip edebilir.</li>
+            <li><b>Emek Sayacı:</b> Projenin gerçek geliştirme geçmişinden otomatik hesaplanan aktif gün, süre ve kayıt sayısı hem Profil ve Ayarlar’da hem de <a href="#emek">bu sayfada</a> yer alır.</li>
+            <li><b>Güncelleme hatırlatması ve ağ iyileştirmeleri:</b> Yöneticiler sohbet içinden spam korumalı güncelleme hatırlatması gönderebilir; yerel ağ misafir dürtmesi ve bulut indirme makbuzu tamamlandı.</li>
+            <li><b>Resmî Senet ve PDF:</b> Çok sayfalı sorunlara geçiş, yüzde tablo sığdırma, imza boşluğu denetimi ve Word PDF araması iyileştirildi.</li>
+            <li><b>Önceki sürümlerden korunanlar:</b> <b>-OTODÜZELTME</b> çıktısı, 12 punto ortalı tanık bloğu, besleyiciden çift yüz tarama, otomatik/elle arkalı önlü baskı, Bağlantı testi, Çoklu Devir ve İlmühaber iyileştirmeleri.</li>
           </ol>
         </div>
       </section>
@@ -687,6 +687,36 @@
           >
         </div>
       </section>
+      <section class="wrap block" id="emek" aria-labelledby="emek-baslik">
+        <div class="effort-box">
+          <div class="effort-head">
+            <h2 id="emek-baslik">Geliştirme Emeği</h2>
+            <p class="effort-sub">
+              Korgan Tapu Müdürlüğü personeli Eren Kadir Kılınç’ın gönüllü çalışması olarak, gerçek proje geçmişinden otomatik hesaplanır.
+            </p>
+          </div>
+          <div class="effort-grid">
+            <div class="effort-stat">
+              <strong data-effort="activeDays">142</strong>
+              <span>Aktif geliştirme günü</span>
+            </div>
+            <div class="effort-stat">
+              <strong data-effort="estimatedHours">~870 sa</strong>
+              <span>Tahmini aktif süre</span>
+            </div>
+            <div class="effort-stat">
+              <strong data-effort="totalCommits">2.515</strong>
+              <span>Geliştirme kaydı</span>
+            </div>
+          </div>
+          <p class="effort-meta" data-effort="meta">
+            12.06.2026 – 21.12.2026 (193 takvim günü) · v1.0.13
+          </p>
+          <p class="effort-note" data-effort="methodology">
+            Birbirine 2 saat içinde atılan kayıtlar tek oturum sayılır; her oturumun başlangıcına 30 dakika geliştirme payı eklenir.
+          </p>
+        </div>
+      </section>
       <section class="wrap block split" id="sss">
         <div>
           <h2>Sık sorulan sorular</h2>
@@ -727,7 +757,7 @@
         <p>Güvenli İletişim, Güçlü Yarınlar</p>
         <strong>TOPRAĞIMIZ ORTAK GELECEĞİMİZ</strong>
         <p>
-          TKGMNetChat <span data-version>Son sürüm</span> · <a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a> · TKGM’nin resmî uygulaması değildir. Bir personelin
+          TKGMNetChat <span data-version>v1.0.13</span> · <a href="mailto:tkgmnetchat@gmail.com">tkgmnetchat@gmail.com</a> · TKGM’nin resmî uygulaması değildir. Bir personelin
           gönüllü çalışmasıdır.
         </p>
       </div>
