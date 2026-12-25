@@ -98,7 +98,8 @@
   })
   document.querySelectorAll('.feature,.three').forEach((el) => observer.observe(el))
 
-  const cards = [...document.querySelectorAll('.card')]
+  const cards = [...document.querySelectorAll('#galeri .card')]
+  const commCards = [...document.querySelectorAll('.comm-card')]
   const normalize = (text) =>
     text
       .toLocaleLowerCase('tr')
@@ -115,11 +116,75 @@
   }
 
   search.oninput()
+
+  // Tanıtım animasyonları: her .demo-video bağımsız çalışır — yalnız görünürken oynar, azaltılmış harekette otomatik oynamaz, klavyeyle durdurulabilir.
+  document.querySelectorAll('.video-wrap').forEach((wrap) => {
+    const demoVideo = wrap.querySelector('.demo-video')
+    const videoToggle = wrap.querySelector('.video-toggle')
+    if (!demoVideo || !videoToggle) return
+    let userPaused = reduced.matches
+    let inView = false
+    const syncToggle = () => {
+      const playing = !demoVideo.paused && !demoVideo.ended
+      videoToggle.textContent = playing ? 'Duraklat' : 'Oynat'
+      videoToggle.setAttribute('aria-pressed', String(playing))
+    }
+    const playSafe = () => {
+      demoVideo.muted = true
+      const p = demoVideo.play()
+      if (p && typeof p.catch === 'function') p.catch(() => {})
+    }
+    const togglePlay = () => {
+      if (demoVideo.paused) {
+        userPaused = false
+        playSafe()
+      } else {
+        userPaused = true
+        demoVideo.pause()
+      }
+      syncToggle()
+    }
+    videoToggle.onclick = togglePlay
+    demoVideo.onclick = togglePlay
+    demoVideo.onkeydown = (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault()
+        togglePlay()
+      }
+    }
+    demoVideo.addEventListener('play', syncToggle)
+    demoVideo.addEventListener('pause', syncToggle)
+    const vidObs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          inView = entry.isIntersecting
+          if (inView && !reduced.matches && !userPaused) playSafe()
+          else if (!inView && !demoVideo.paused) demoVideo.pause()
+          syncToggle()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    vidObs.observe(demoVideo)
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) {
+        userPaused = true
+        demoVideo.pause()
+      } else if (inView && !userPaused) {
+        playSafe()
+      }
+      syncToggle()
+    })
+    syncToggle()
+  })
+
   const dialog = find('dialog')
   const box = find('.preview')
   const image = box.querySelector('img')
+  const dlgVideo = box.querySelector('video')
   const zoom = find('.zoom')
-  let group, current
+  let group = [],
+    current = 0
   function setZoom(large) {
     box.classList.toggle('large', large)
     zoom.textContent = large ? 'Sığdır' : 'Yakınlaştır'
@@ -128,33 +193,72 @@
   function render(index) {
     current = (index + group.length) % group.length
     const item = group[current]
+    if (item.dataset.video) {
+      image.hidden = true
+      dlgVideo.hidden = false
+      zoom.hidden = true
+      dlgVideo.poster = item.dataset.poster || ''
+      if (dlgVideo.getAttribute('src') !== item.dataset.video) {
+        dlgVideo.setAttribute('src', item.dataset.video)
+        dlgVideo.load()
+      }
+      dlgVideo.muted = true
+      if (!reduced.matches) {
+        const p = dlgVideo.play()
+        if (p && typeof p.catch === 'function') p.catch(() => {})
+      }
+      find('#caption').textContent = item.dataset.caption || 'Uzaktan yardım animasyonu'
+      setZoom(false)
+      return
+    }
+    dlgVideo.pause()
+    dlgVideo.hidden = true
+    image.hidden = false
+    zoom.hidden = false
     const name = item.dataset.shot
     const original = item.querySelector('img')
     image.src = 'assets/shots/' + name + '-1600.webp'
     image.alt = item.classList.contains('detail') ? find('#' + name + ' img').alt : original.alt
-    find('#caption').textContent = item.querySelector('strong')?.textContent || find('#' + name + ' strong')?.textContent || original.alt
+    find('#caption').textContent =
+      item.querySelector('strong')?.textContent || find('#' + name + ' strong')?.textContent || original.alt
     setZoom(false)
   }
   document.querySelectorAll('[data-shot]').forEach((item) => {
     item.onclick = () => {
       group = item.closest('.steps')
         ? [...document.querySelectorAll('.steps button')]
-        : item.classList.contains('card')
-          ? cards.filter((c) => !c.hidden)
-          : cards
-      const index = group.includes(item) ? group.indexOf(item) : group.findIndex((c) => c.dataset.shot === item.dataset.shot)
-      render(index)
+        : item.classList.contains('comm-card')
+          ? commCards
+          : item.closest('#galeri')
+            ? cards.filter((c) => !c.hidden)
+            : cards
+      const index = group.includes(item)
+        ? group.indexOf(item)
+        : group.findIndex((c) => c.dataset.shot === item.dataset.shot)
+      render(index >= 0 ? index : 0)
       dialog.showModal()
       find('.controls').style.display = group.length === 1 ? 'none' : ''
       find('.close').focus()
     }
+  })
+  document.querySelectorAll('[data-video]').forEach((item) => {
+    item.onclick = () => {
+      group = [item]
+      render(0)
+      dialog.showModal()
+      find('.controls').style.display = 'none'
+      find('.close').focus()
+    }
+  })
+  dialog.addEventListener('close', () => {
+    dlgVideo.pause()
   })
   zoom.onclick = () => setZoom(!box.classList.contains('large'))
   find('.prev').onclick = () => render(current - 1)
   find('.next').onclick = () => render(current + 1)
   find('.close').onclick = () => dialog.close()
   dialog.onkeydown = (event) => {
-    if (box.classList.contains('large')) return
+    if (box.classList.contains('large') || group.length <= 1) return
     if (event.key === 'ArrowRight') render(current + 1)
     if (event.key === 'ArrowLeft') render(current - 1)
   }

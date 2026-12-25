@@ -199,7 +199,7 @@ nav a:hover,
   left: 0;
   width: 100%;
   height: clamp(410px, 32vw, 570px);
-  background: url(tezhip/shell-skyline.png) center bottom/min(100%, 1800px) auto no-repeat;
+  background: url(tezhip/shell-fatih.webp) center bottom/min(100%, 1800px) auto no-repeat;
   opacity: 0.26;
   mix-blend-mode: multiply;
   transform: translateY(var(--shift, 0));
@@ -308,6 +308,9 @@ h1 {
   }
 }
 @media (max-width: 1050px) {
+  .hero:before {
+    background-position: center top;
+  }
   header .wrap {
     height: 66px;
     gap: 16px;
@@ -374,7 +377,7 @@ h1 {
   }
   .hero:before {
     height: 480px;
-    background-size: 760px;
+    background-size: 100% auto;
   }
   .frame {
     margin-top: 26px;
@@ -824,7 +827,7 @@ dialog button {
 #galeri .card:hover img {
   scale: 1.035;
 }
-#baglanti-testi img {
+#sorun-bulucu img {
   object-fit: contain;
 }
 #resmi-senet-yazdir img {
@@ -910,4 +913,85 @@ dialog button {
   .effort-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+/* Uzaktan yardım animasyonu ve iletişim kartları */
+.view-media {
+  cursor: default;
+  min-width: 0;
+}
+.video-wrap {
+  position: relative;
+}
+.view-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: 1px solid var(--gold);
+  outline-offset: 5px;
+  background: var(--sheet);
+}
+.video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.view-actions {
+  margin-top: 18px;
+}
+.view-expand {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bronze);
+  cursor: zoom-in;
+}
+.view-expand:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.comm-strip {
+  padding: 0 0 clamp(44px, 5vw, 76px);
+}
+.comm-cards {
+  gap: 20px;
+}
+.comm-cards .comm-card {
+  grid-column: auto;
+  min-width: 0;
+}
+.comm-cards .comm-card .thumb img {
+  height: auto;
+  aspect-ratio: 16/9;
+}
+.sample-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #4f6178;
+}
+.comm-note {
+  margin-top: 16px;
+  text-align: left;
+  font-size: 13.5px;
+  color: #4f6178;
+}
+.preview video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90dvh - 145px);
+  margin: auto;
+  border-radius: 6px;
+}
+.preview video[hidden],
+.preview img[hidden] {
+  display: none;
 }
